@@ -79,7 +79,7 @@ const BF = {
   concert:{ title:'COME BACK HOME', sub:'BIGFLO 2026 LIVE IN JAPAN', date:'2026.11.28',
             venue:'Kabukicho Theater', times:'1st 14:00 / 2nd 18:00', ticket:'https://kissent.jp/contents/1108777' },
 
-  contact:{ email:'madewellofficial@gmail.com', insta:'bigflo_official' }
+  contact:{ email:'madewellofficial@gmail.com', insta:'official_bigflo' }
 };
 
 /* ── 스트리밍 플랫폼 ──
