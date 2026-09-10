@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RON (론) — BIGFLO</title>
+<meta name="description" content="BIGFLO RON(론) 프로필 · 솔로 디스코그라피"/>
+<meta property="og:title" content="RON (론) — BIGFLO"/>
+<meta property="og:description" content="BIGFLO RON(론) 프로필 · 솔로 디스코그라피"/>
+<meta property="og:image" content="images/bigflo/mem_ron.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="bigflo.css"/>
+</head>
+<body class="m-ron">
+
+<a class="nav-back" href="artist.html">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
+  ARTIST
+</a>
+<nav class="tab-nav">
+  <a class="tab-link" href="bigflo.html">ABOUT</a>
+  <a class="tab-link active" href="bigflo-members.html">MEMBERS</a>
+  <a class="tab-link" href="bigflo-music.html">DISCOGRAPHY</a>
+  <a class="tab-link" href="bigflo-shop.html">SHOP</a>
+  <a class="tab-link" href="bigflo-contact.html">CONTACT</a>
+  <div class="lang-bar">
+    <button onclick="setLang('ko')" class="on">KO</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ja')">JP</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">BIGFLO · MEMBER</div>
+  <h1 class="page-title">RON</h1>
+</div>
+
+<div class="about-wrap" style="min-height:auto">
+  <div class="artist-photo-col"><div class="artist-photo-single" style="background-image:url('images/bigflo/mem_ron.jpg');background-position:center 14%"></div></div>
+  <div class="artist-bio">
+    <div class="bio-eyebrow">Profile</div>
+    <h2 class="bio-title">RON</h2>
+    <div class="bio-sub-role" id="p-role"></div>
+    <div class="spec" id="p-spec"></div>
+    <a class="btn-secondary" href="https://instagram.com/chun_hyoung_hwa" target="_blank" rel="noopener">@chun_hyoung_hwa &nbsp;→</a>
+  </div>
+</div>
+<div class="sv-divider"></div>
+
+<section class="section">
+  <div class="section-label">Discography</div>
+  <h2 class="section-title">Solo <em>Albums</em></h2>
+  <div class="disco-grid" id="disco"></div>
+  <div id="tlpanel"></div>
+</section>
+
+
+<footer class="artist-footer">
+  <div class="footer-brand">BIGFLO</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/bigflo_official" target="_blank" rel="noopener">Instagram</a>
+    <a href="artist-madewell.html">MADEWELL</a>
+    <a href="artist.html">Artist</a>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="bigflo-data.js"></script>
+<script src="bigflo.js"></script>
+<script src="bigflo-fx.js"></script>
+<script>window.BF_PAGE=function(){var m=BF.members.filter(function(x){return x.id==='ron';})[0];
+  document.getElementById('p-role').textContent=BF_UI.pick(m.pos)||'';
+  var K={ko:['생년월일', '키', '혈액형', '언어'],en:['BIRTHDAY', 'HEIGHT', 'BLOOD', 'LANGUAGE'],ja:['生年月日', '身長', '血液型', '言語']}[BF_UI.lang]||[];
+  var V=[m.birth,m.height,m.blood,BF_UI.pick(m.lang)];
+  document.getElementById('p-spec').innerHTML=V.map(function(v,i){
+    return v?('<div class="spec-i"><div class="spec-k">'+K[i]+'</div><div class="spec-v">'+v+'</div></div>'):'';}).join('');
+  BF_UI.renderDisco('disco','ron');};</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SHOP — BIGFLO</title>
+<meta name="description" content="BIGFLO 공식 굿즈 · 앨범 스토어."/>
+<meta property="og:title" content="SHOP — BIGFLO"/><meta property="og:description" content="BIGFLO 공식 굿즈 · 앨범 스토어."/>
+<meta property="og:image" content="images/bigflo/group_main.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="bigflo.css"/>
+</head>
+<body class="g">
+
+<a class="nav-back" href="artist.html">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
+  ARTIST
+</a>
+<nav class="tab-nav">
+  <a class="tab-link" href="bigflo.html">ABOUT</a>
+  <a class="tab-link" href="bigflo-members.html">MEMBERS</a>
+  <a class="tab-link" href="bigflo-music.html">DISCOGRAPHY</a>
+  <a class="tab-link active" href="bigflo-shop.html">SHOP</a>
+  <a class="tab-link" href="bigflo-contact.html">CONTACT</a>
+  <div class="lang-bar">
+    <button onclick="setLang('ko')" class="on">KO</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ja')">JP</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">BIGFLO · STORE</div>
+  <h1 class="page-title">Shop</h1>
+</div>
+
+<section class="section" style="padding-top:0">
+  <div class="shop-soon">
+    <div class="shop-soon-mark"><img src="images/bigflo/logo_emblem_white.svg" alt=""/></div>
+    <div class="shop-soon-t" data-lang="ko">스토어 준비 중</div>
+    <div class="shop-soon-t" data-lang="en" hidden>Store opening soon</div>
+    <div class="shop-soon-t" data-lang="ja" hidden>ストア準備中</div>
+    <div class="shop-soon-d" data-lang="ko">앨범과 굿즈를 곧 이곳에서 만날 수 있습니다.<br/>먼저 구매를 원하시면 아래로 문의해 주세요.</div>
+    <div class="shop-soon-d" data-lang="en" hidden>Albums and merch will be available here soon.<br/>For early orders, get in touch below.</div>
+    <div class="shop-soon-d" data-lang="ja" hidden>アルバムとグッズは近日中にこちらで。<br/>先行購入をご希望の方は下記までご連絡ください。</div>
+    <a class="btn-primary" href="bigflo-contact.html">CONTACT &nbsp;&rarr;</a>
+  </div>
+</section>
+
+<footer class="artist-footer">
+  <div class="footer-brand">BIGFLO</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/bigflo_official" target="_blank" rel="noopener">Instagram</a>
+    <a href="bigflo-contact.html">Contact</a>
+    <a href="artist-madewell.html">MADEWELL</a>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="bigflo-data.js"></script>
+<script src="bigflo.js"></script>
+<script src="bigflo-fx.js"></script>
+<script>window.BF_PAGE=function(){
+  document.querySelectorAll('[data-lang]').forEach(function(e){e.hidden=(e.dataset.lang!==BF_UI.lang);});
+};</script>
+</body>
+</html>

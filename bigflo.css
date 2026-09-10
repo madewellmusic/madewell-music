@@ -1,0 +1,523 @@
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth}
+body{background:#070809;color:#fff;font-family:'Montserrat',sans-serif;overflow-x:hidden}
+
+/* ── LANG BAR ── */
+.lang-bar{position:fixed;top:22px;right:28px;z-index:300;display:flex;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:3px}
+.lang-bar button{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.38);background:none;border:none;padding:5px 10px;cursor:pointer;text-transform:uppercase;transition:all .2s;line-height:1}
+.lang-bar button.on{background:rgba(178,192,209,.9);color:#070809}
+.lang-bar button:hover:not(.on){color:rgba(255,255,255,.8)}
+@media(max-width:640px){
+  .lang-bar{position:static;background:none;border:none;padding:0 6px 0 0;gap:1px;align-self:center;margin-left:auto}
+  .lang-bar button{padding:4px 6px;font-size:7px;letter-spacing:.06em}
+  .tab-nav{justify-content:flex-start}
+}
+
+/* ── BACK NAV ── */
+.nav-back{position:fixed;top:22px;left:28px;z-index:300;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-back:hover{color:rgba(208,219,232,.9)}
+.nav-back svg{width:14px;height:14px;opacity:.5;transition:opacity .2s}
+.nav-back:hover svg{opacity:1}
+@media(max-width:640px){.nav-back{top:14px;left:14px}}
+
+/* ── TAB NAV ── */
+.tab-nav{position:sticky;top:0;z-index:200;display:flex;justify-content:center;background:rgba(7,8,9,.95);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tab-link{font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:18px 44px;display:flex;align-items:center;gap:9px;transition:color .2s;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tab-link:hover{color:rgba(255,255,255,.65)}
+.tab-link.active{color:rgba(208,219,232,.9);border-bottom-color:rgba(208,219,232,.55)}
+.tab-badge{font-size:7px;font-weight:700;letter-spacing:.1em;color:rgba(208,219,232,.85);background:rgba(208,219,232,.1);border:1px solid rgba(208,219,232,.25);padding:2px 8px;animation:pulse 1.8s ease-in-out infinite}
+@media(max-width:640px){.tab-link{padding:14px 20px;font-size:8px;letter-spacing:.16em}.tab-badge{display:none}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 60% at 60% 40%, rgba(146,164,188,.18) 0%, transparent 60%),radial-gradient(ellipse 40% 50% at 20% 70%, rgba(74,86,106,.14) 0%, transparent 55%),linear-gradient(180deg, #070809 0%, #13161C 40%, #070809 100%)}
+/* artist_new.png 적용 */
+.hero-img{position:absolute;inset:0;z-index:1;background-image:url('images/artist_new.png');background-size:cover;background-position:center 15%;opacity:.42;-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%)}
+.hero-content{position:relative;z-index:2;padding:120px 72px 100px;max-width:900px}
+.hero-eyebrow{font-size:9px;font-weight:700;letter-spacing:.38em;color:rgba(208,219,232,.7);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::after{content:'';width:32px;height:1px;background:rgba(208,219,232,.4)}
+
+/* 히어로 — MAMA 앨범타이틀 중심 */
+.hero-album-tag{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.85vw,11px);letter-spacing:.55em;color:rgba(208,219,232,.55);text-transform:uppercase;margin-bottom:20px}
+.hero-slogan{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.92;color:#fff;letter-spacing:-.02em;margin-bottom:38px}
+.hero-slogan .line-title{display:block;font-size:clamp(11px,1.1vw,15px);font-style:normal;font-family:'Josefin Sans',sans-serif;font-weight:100;letter-spacing:.48em;color:rgba(255,255,255,.32);text-transform:uppercase;margin-bottom:14px}
+.hero-slogan .line-main{display:block;font-style:italic;font-size:clamp(52px,8.5vw,120px);color:rgba(255,255,255,.92)}
+.hero-slogan .line-sub{display:block;font-style:italic;font-size:clamp(38px,5.5vw,78px);color:rgba(208,219,232,.82);margin-top:6px}
+
+.hero-cta-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:16px 36px;background:rgba(178,192,209,.9);color:#070809;box-shadow:0 4px 32px rgba(146,164,188,.5);transition:all .28s;cursor:pointer;border:none;font-family:'Montserrat',sans-serif}
+.btn-primary:hover{background:rgba(80,185,200,1);box-shadow:0 8px 44px rgba(146,164,188,.75);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:15px 28px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.14);transition:all .28s;cursor:pointer}
+.btn-secondary:hover{color:#fff;border-color:rgba(208,219,232,.4);background:rgba(208,219,232,.06)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.18);text-transform:uppercase;animation:scrollBounce 2s ease-in-out infinite}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-scroll svg{width:16px;height:16px;opacity:.3}
+@media(max-width:768px){.hero-content{padding:100px 28px 80px}.hero-slogan .line-main{font-size:clamp(42px,13vw,72px)}.hero-slogan .line-sub{font-size:clamp(30px,9vw,52px)}}
+
+/* ── ABOUT — 2컬럼 스튜디오 포맷 ── */
+.about-wrap{display:grid;grid-template-columns:420px 1fr;gap:0;min-height:70vh;align-items:stretch}
+@media(max-width:960px){.about-wrap{grid-template-columns:1fr}}
+
+/* 좌: 사진 2장 세로 스택 */
+.artist-photo-col{position:relative;overflow:hidden}
+.artist-photo-single{width:100%;height:100%;background-image:url('images/artist_new.png');background-size:cover;background-position:center 15%;opacity:.88;transition:transform .6s, opacity .4s;filter:brightness(0.9) contrast(1.04) saturate(0.88)}
+.artist-photo-col:hover .artist-photo-single{transform:scale(1.03);opacity:.95}
+.artist-photo-col::after{content:'';position:absolute;inset:0;background:linear-gradient(to right, rgba(7,8,9,.05) 0%, transparent 32%, rgba(7,8,9,.92) 96%),linear-gradient(to bottom, transparent 68%, rgba(7,8,9,.25) 100%);pointer-events:none;z-index:1}
+@media(max-width:960px){.artist-photo-col::after{background:linear-gradient(to bottom, transparent 60%, #070809 100%)}.artist-photo-col{min-height:380px}}
+
+/* 우: 바이오 */
+.artist-bio{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+@media(max-width:768px){.artist-bio{padding:48px 28px}}
+.bio-eyebrow{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.85vw,11px);letter-spacing:.52em;color:rgba(208,219,232,.55);text-transform:uppercase;margin-bottom:10px}
+.bio-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4vw,58px);color:#fff;line-height:1.0;margin-bottom:8px;letter-spacing:-.01em}
+.bio-title em{font-style:italic;color:rgba(208,219,232,.85)}
+.bio-sub-role{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.9vw,11px);letter-spacing:.4em;color:rgba(255,255,255,.22);text-transform:uppercase;margin-bottom:32px}
+
+/* 스킬 태그 */
+.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.bio-tag{font-size:9px;font-weight:600;letter-spacing:.14em;padding:5px 14px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.38);text-transform:uppercase}
+
+/* 스탯 그리드 */
+.bio-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);margin-bottom:40px}
+.bio-stat{padding:18px 12px;text-align:center;background:#070809}
+.bio-stat-num{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(20px,2.2vw,30px);color:rgba(208,219,232,.8);line-height:1;margin-bottom:6px}
+.bio-stat-label{font-size:8px;color:rgba(255,255,255,.22);letter-spacing:.16em;text-transform:uppercase;line-height:1.4}
+@media(max-width:480px){.bio-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* 타임라인 */
+.bio-timeline{display:flex;flex-direction:column;gap:12px}
+.bio-tl-row{display:flex;gap:16px;align-items:flex-start}
+.bio-tl-year{font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(208,219,232,.65);min-width:36px;margin-top:2px}
+.bio-tl-dot{width:5px;height:5px;border-radius:50%;background:rgba(208,219,232,.35);margin-top:5px;flex-shrink:0}
+.bio-tl-text{font-size:11.5px;color:rgba(255,255,255,.38);line-height:1.7;font-weight:300}
+.bio-tl-text strong{color:rgba(255,255,255,.55);font-weight:500}
+.bio-tl-sub{font-size:10px;color:rgba(255,255,255,.2);margin-top:2px}
+
+/* ── TEAL DIVIDER ── */
+.sv-divider{height:1px;background:linear-gradient(to right,transparent,rgba(208,219,232,.1) 20%,rgba(208,219,232,.22) 50%,rgba(208,219,232,.1) 80%,transparent);margin:0 72px}
+@media(max-width:768px){.sv-divider{margin:0 28px}}
+
+/* ── FOOTER ── */
+.artist-footer{padding:60px 72px 48px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+@media(max-width:640px){.artist-footer{padding:48px 28px;flex-direction:column;text-align:center}}
+.footer-brand{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:11px;letter-spacing:.44em;color:rgba(255,255,255,.22);text-transform:uppercase}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:center}
+.footer-links a{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.18);transition:color .2s;display:flex;align-items:center;gap:6px}
+.footer-links a:hover{color:rgba(208,219,232,.7)}
+.footer-links a svg{width:12px;height:12px;opacity:.6}
+
+
+/* ── artist-music.html 에서 상속 ── */
+/* ── BACK NAV ── */
+.nav-back{position:fixed;top:22px;left:28px;z-index:300;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-back{top:14px;left:14px}
+0%,100%{opacity:1;transform:scale(1)}
+50%{opacity:.4;transform:scale(.8)}
+/* ── PAGE HEADER ── */
+.page-header{padding:100px 72px 60px;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%, rgba(146,164,188,.1) 0%, transparent 65%);pointer-events:none}
+.page-header{padding:80px 28px 48px}
+.page-eyebrow{font-size:9px;font-weight:700;letter-spacing:.38em;color:rgba(208,219,232,.6);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.page-eyebrow::after{content:'';width:28px;height:1px;background:rgba(208,219,232,.35)}
+.page-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(36px,5vw,72px);color:#fff;line-height:.95;letter-spacing:-.02em}
+.page-title em{color:rgba(208,219,232,.9);font-style:normal}
+/* ── SECTION COMMON ── */
+.section{padding:80px 72px}
+.section{padding:60px 28px}
+.section-label{font-size:9px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:rgba(208,219,232,.7);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;max-width:44px;height:1px;background:rgba(208,219,232,.3)}
+.section-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(28px,3vw,46px);line-height:1.1;color:#fff;margin-bottom:12px}
+.section-title em{font-style:italic;color:rgba(208,219,232,.85)}
+.section-sub{font-size:12.5px;color:rgba(255,255,255,.3);line-height:1.9;font-weight:300;max-width:560px}
+.sv-divider{margin:0 28px}
+/* ── DISCOGRAPHY ── */
+.disco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin-top:48px}
+.disco-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:transform .3s,border-color .3s}
+.disco-card:hover{transform:scale(1.02);border-color:rgba(208,219,232,.2)}
+.disco-cover{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .4s}
+.disco-card:hover .disco-cover{transform:scale(1.06)}
+.disco-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(7,8,9,.94) 0%, transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.disco-year{font-size:9px;color:rgba(255,255,255,.26);letter-spacing:.2em;margin-bottom:4px}
+.disco-name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:16px;color:#fff;line-height:1.2}
+.disco-type{font-size:8px;color:rgba(208,219,232,.6);letter-spacing:.22em;text-transform:uppercase;margin-top:5px}
+.disco-soon-wrap{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px}
+.disco-soon{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.18em;background:rgba(178,192,209,.9);color:#070809;padding:4px 12px;text-transform:uppercase;animation:pulse 2s ease-in-out infinite}
+.disco-date{display:inline-block;font-size:8px;font-weight:600;letter-spacing:.14em;background:rgba(7,8,9,.7);color:rgba(255,255,255,.55);padding:3px 10px;border:1px solid rgba(255,255,255,.1)}
+/* ── TRACKLIST ── */
+.tracklist-wrap{margin-top:48px}
+.tracklist-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.tracklist-album{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(20px,2.5vw,32px);color:rgba(255,255,255,.7);line-height:1}
+.tracklist-meta{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.14em}
+.track-list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.06)}
+.track-item{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s}
+.track-item:hover{background:rgba(208,219,232,.03)}
+.track-num{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:22px;color:rgba(255,255,255,.1);min-width:30px;text-align:right}
+.track-info{flex:1}
+.track-name{font-size:13px;font-weight:500;color:rgba(255,255,255,.72);letter-spacing:.04em;margin-bottom:3px}
+.track-sub{font-size:10px;color:rgba(255,255,255,.22);letter-spacing:.08em}
+.track-badge{font-size:8px;font-weight:700;letter-spacing:.2em;background:rgba(208,219,232,.12);color:rgba(208,219,232,.8);padding:3px 10px;text-transform:uppercase;border:1px solid rgba(208,219,232,.18);white-space:nowrap}
+.track-badge.jp{background:rgba(255,200,100,.06);color:rgba(255,200,100,.7);border-color:rgba(255,200,100,.18)}
+.track-badge.inst{background:rgba(255,255,255,.04);color:rgba(255,255,255,.28);border-color:rgba(255,255,255,.1);font-style:italic}
+/* 발매 예정 안내 배너 */
+.unreleased-banner{margin-top:0;padding:14px 24px;background:rgba(208,219,232,.05);border:1px solid rgba(208,219,232,.12);display:flex;align-items:center;gap:12px}
+.unreleased-dot{width:6px;height:6px;border-radius:50%;background:rgba(208,219,232,.7);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0}
+.unreleased-text{font-size:10.5px;color:rgba(208,219,232,.65);letter-spacing:.08em;font-weight:500}
+/* 이전 앨범 섹션 — 구분선 약하게 */
+.album-section{padding:60px 72px}
+.album-section{padding:48px 28px}
+.album-section-header{margin-bottom:28px}
+.artist-footer{padding:48px 28px;flex-direction:column;text-align:center}
+
+/* ══════════ BIGFLO 전용 추가분 (메이드웰 클래스 어휘 그대로) ══════════ */
+
+/* 히어로 — 모바일에선 세로 단체컷으로 교체 (가로컷은 4명이 잘림) */
+.hero-img{background-image:url('images/bigflo/group_main.jpg');background-position:center 26%;opacity:.5}
+@media(max-width:820px){.hero-img{background-image:url('images/bigflo/group_2.jpg');background-position:center 20%;opacity:.44}}
+.artist-photo-single{background-image:url('images/bigflo/group_2.jpg');background-position:center 22%}
+
+/* 히어로 로고 — 사진 위 직접 금지 → 은은한 판 위에 */
+.hero-mark{display:inline-block;padding:26px 44px 24px;margin-bottom:26px;
+  background:radial-gradient(ellipse at center, rgba(7,8,9,.72) 0%, rgba(7,8,9,.42) 62%, rgba(7,8,9,0) 100%);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.hero-mark img{height:clamp(38px,5vw,68px);width:auto;display:block;
+  filter:drop-shadow(0 0 26px rgba(208,219,232,.28))}
+@media(max-width:768px){.hero-mark{padding:18px 24px 16px;margin-bottom:18px}}
+
+/* 멤버 그리드 — disco-card 어휘 재사용 */
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+@media(max-width:820px){.member-grid{grid-template-columns:repeat(2,1fr)}}
+.member-card{position:relative;background:#0B0D10;overflow:hidden;display:block}
+.member-cover{position:relative;aspect-ratio:3/4;background-size:cover;background-position:center 16%;
+  filter:grayscale(.68) contrast(1.05) brightness(.8) saturate(.9);transition:filter .55s,transform .8s}
+.member-card:hover .member-cover{filter:grayscale(0) brightness(.95);transform:scale(1.045)}
+.member-card::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 40%,rgba(7,8,9,.78) 74%,rgba(7,8,9,.97) 100%)}
+.member-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 20px}
+.member-name{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(19px,2.2vw,28px);
+  letter-spacing:.2em;color:#fff;line-height:1;margin-bottom:6px}
+.member-ko{font-size:10.5px;color:rgba(255,255,255,.4);letter-spacing:.14em;margin-bottom:7px}
+.member-role{font-size:9px;color:rgba(208,219,232,.6);letter-spacing:.2em;text-transform:uppercase;min-height:12px}
+
+/* 티저 */
+.video-wrap{position:relative;border:1px solid rgba(255,255,255,.07);background:#000;overflow:hidden}
+.video-wrap video{width:100%;display:block}
+
+/* 멤버 프로필 표 — bio-tags 톤에 맞춘 얇은 표 */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);margin-bottom:38px}
+.spec-i{background:#070809;padding:16px 14px}
+.spec-k{font-size:8px;color:rgba(255,255,255,.22);letter-spacing:.18em;text-transform:uppercase;margin-bottom:7px}
+.spec-v{font-size:12.5px;color:rgba(255,255,255,.62);font-weight:300;letter-spacing:.02em}
+
+/* 트랙리스트 라이트박스 */
+.lb{position:fixed;inset:0;z-index:900;background:rgba(4,5,6,.94);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  display:none;align-items:center;justify-content:center;padding:40px 20px}
+.lb.on{display:flex}
+.lb-box{max-width:620px;width:100%;max-height:88vh;overflow:auto;border:1px solid rgba(255,255,255,.08);background:#0B0D10}
+.lb-head{padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;
+  align-items:center;gap:16px;position:sticky;top:0;background:#0B0D10;z-index:2}
+.lb-t{font-size:13px;font-weight:500;letter-spacing:.03em;color:#fff}
+.lb-d{font-size:9.5px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:.1em;text-transform:uppercase}
+.lb-x{font-size:22px;line-height:1;color:rgba(255,255,255,.35);background:none;border:none;cursor:pointer;padding:2px 6px}
+.lb-x:hover{color:#fff}
+.lb-body img{width:100%;display:block}
+.lb-none{padding:52px 24px;text-align:center;font-size:11.5px;color:rgba(255,255,255,.28);letter-spacing:.06em}
+.lb-foot{padding:14px 22px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:7px;flex-wrap:wrap}
+
+/* 스트리밍 링크 pill */
+.sv{display:inline-flex;align-items:center;font-size:7.5px;font-weight:700;letter-spacing:.14em;
+  padding:5px 10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.42);transition:all .22s}
+.sv:hover{border-color:rgba(208,219,232,.6);color:rgba(232,240,248,.95);background:rgba(208,219,232,.08)}
+.disco-listen{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+
+/* 앨범 카드 하단 정보 — 메이드웰 disco-overlay 는 hover 전용이라, 상시 표기용 */
+.disco-meta{padding:15px 16px 17px;border-top:1px solid rgba(255,255,255,.05)}
+.disco-meta-no{font-size:7.5px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.26);text-transform:uppercase;margin-bottom:7px}
+.disco-meta-t{font-size:13px;font-weight:500;color:rgba(255,255,255,.88);line-height:1.35;margin-bottom:4px}
+.disco-meta-ko{font-size:10px;color:rgba(255,255,255,.28);line-height:1.4;margin-bottom:6px}
+.disco-meta-d{font-size:9.5px;color:rgba(255,255,255,.24);letter-spacing:.08em}
+.disco-tag{position:absolute;top:11px;left:11px;z-index:3;font-size:7px;font-weight:700;letter-spacing:.14em;
+  padding:3px 9px;background:rgba(7,8,9,.85);color:rgba(208,219,232,.9);text-transform:uppercase;
+  border:1px solid rgba(208,219,232,.22)}
+.disco-card{cursor:pointer}
+.disco-grid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+
+/* ── 마감 보정 ── */
+/* 히어로 좌측 스크림 — 사진 위 텍스트 가독성 (메이드웰은 인물이 우측이라 불필요했음) */
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg, rgba(7,8,9,.9) 0%, rgba(7,8,9,.62) 38%, rgba(7,8,9,.12) 66%, rgba(7,8,9,.5) 100%)}
+.hero-content{z-index:3}
+.hero-scroll{z-index:3}
+.hero-img{opacity:.44}
+@media(max-width:820px){
+  .hero-img{opacity:.4}
+  .hero::after{background:linear-gradient(180deg, rgba(7,8,9,.82) 0%, rgba(7,8,9,.3) 30%, rgba(7,8,9,.72) 72%, rgba(7,8,9,.96) 100%)}
+}
+/* 티저 — 전체폭이면 너무 압도적 */
+.video-wrap{max-width:920px;margin:0 auto}
+/* 모바일: 탭바와 뒤로가기 겹침 방지 (푸터에 동일 링크 있음) */
+@media(max-width:640px){.nav-back{display:none}}
+/* 멤버 카드 톤 통일 — Z-UK 네온컷이 혼자 튐 */
+.member-cover{filter:grayscale(.86) contrast(1.06) brightness(.78) saturate(.55)}
+.member-card:hover .member-cover{filter:grayscale(.1) brightness(.95) saturate(1)}
+/* artist-bio 가 flex column 이라 버튼이 가로로 늘어남 */
+.artist-bio .btn-secondary,.artist-bio .btn-primary{align-self:flex-start}
+
+/* ══════════ 시그니처 컬러 시스템 ══════════
+   그룹 = 샴페인 골드(포스터 톤) / 멤버별 고유색
+   정균은 MADEWELL 청록을 그대로 씀 (기존 페이지) */
+:root{--acc:232,200,106}                 /* BIGFLO 그룹 — 샴페인 골드 */
+body.m-ron{--acc:96,150,235}             /* 론 — 블루 */
+body.m-zuk{--acc:228,86,86}              /* 지욱 — 레드 */
+body.m-kichun{--acc:240,146,60}          /* 기천 — 오렌지 */
+
+.lang-bar button.on{background:rgba(var(--acc),.92);color:#070809}
+.nav-back:hover,.nav-back:hover svg{color:rgba(var(--acc),.9)}
+.tab-link.active{color:rgba(var(--acc),.92);border-bottom-color:rgba(var(--acc),.6)}
+.tab-badge{color:rgba(var(--acc),.9);background:rgba(var(--acc),.1);border-color:rgba(var(--acc),.3)}
+.hero-bg{background:
+  radial-gradient(ellipse 70% 60% at 58% 38%, rgba(var(--acc),.20) 0%, transparent 62%),
+  radial-gradient(ellipse 45% 55% at 18% 74%, rgba(var(--acc),.10) 0%, transparent 58%),
+  linear-gradient(180deg,#070809 0%, #13161C 42%, #070809 100%)}
+.hero-eyebrow{color:rgba(var(--acc),.78)}
+.hero-eyebrow::after{background:rgba(var(--acc),.45)}
+.hero-slogan .line-sub{color:rgba(var(--acc),.86)}
+.hero-mark img{filter:drop-shadow(0 0 30px rgba(var(--acc),.32))}
+.btn-primary{background:rgba(var(--acc),.92);color:#070809;box-shadow:0 4px 34px rgba(var(--acc),.32)}
+.btn-primary:hover{background:rgba(var(--acc),1);box-shadow:0 8px 48px rgba(var(--acc),.5)}
+.btn-secondary:hover{border-color:rgba(var(--acc),.5);background:rgba(var(--acc),.07);color:#fff}
+.bio-eyebrow,.section-label,.page-eyebrow{color:rgba(var(--acc),.7)}
+.section-label::after,.page-eyebrow::after{background:rgba(var(--acc),.4)}
+.bio-title em,.section-title em,.page-title em{color:rgba(var(--acc),.88)}
+.bio-tl-year{color:rgba(var(--acc),.75)}
+.bio-tl-dot{background:rgba(var(--acc),.45)}
+.sv-divider{background:linear-gradient(to right,transparent,rgba(var(--acc),.1) 20%,rgba(var(--acc),.3) 50%,rgba(var(--acc),.1) 80%,transparent)}
+.footer-links a:hover{color:rgba(var(--acc),.85)}
+.disco-tag{color:rgba(var(--acc),.92);border-color:rgba(var(--acc),.32)}
+.sv:hover{border-color:rgba(var(--acc),.65);color:#fff;background:rgba(var(--acc),.12)}
+.spec-k{color:rgba(var(--acc),.55)}
+.member-role{color:rgba(var(--acc),.72)}
+.lb-box{border-color:rgba(var(--acc),.16)}
+.disco-card:hover{box-shadow:0 0 0 1px rgba(var(--acc),.35), 0 12px 40px rgba(0,0,0,.5)}
+.artist-photo-col::after{background:
+  linear-gradient(to right, rgba(7,8,9,.05) 0%, transparent 32%, rgba(7,8,9,.92) 96%),
+  linear-gradient(to bottom, transparent 66%, rgba(var(--acc),.07) 100%)}
+
+/* 멤버 카드 — 각자 색 라인 */
+.member-card{--acc:232,200,106}
+.member-card[data-c="ron"]{--acc:96,150,235}
+.member-card[data-c="zuk"]{--acc:228,86,86}
+.member-card[data-c="kichun"]{--acc:240,146,60}
+.member-card[data-c="jungkyun"]{--acc:95,200,215}
+.member-card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;
+  background:rgba(var(--acc),.85);transform:scaleX(.24);transform-origin:left;transition:transform .45s}
+.member-card:hover::before{transform:scaleX(1)}
+.member-role{color:rgba(var(--acc),.8)}
+
+/* ── LIVE 섹션 ── */
+.live-wrap{display:grid;grid-template-columns:300px 1fr;gap:52px;align-items:center}
+@media(max-width:820px){.live-wrap{grid-template-columns:1fr;gap:28px}.live-poster{max-width:290px;margin:0 auto}}
+.live-poster{display:block;border:1px solid rgba(var(--acc),.24);overflow:hidden}
+.live-poster img{width:100%;transition:transform .8s}
+.live-poster:hover img{transform:scale(1.04)}
+.live-eyebrow{font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(var(--acc),.75);margin-bottom:14px}
+.live-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(34px,4.6vw,60px);line-height:1;color:#fff;margin-bottom:30px}
+.live-rows{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.06);margin-bottom:30px}
+.live-row{background:#070809;padding:14px 18px;display:flex;gap:20px;align-items:baseline}
+.live-row span{font-size:8px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.24);
+  text-transform:uppercase;min-width:52px}
+.live-row strong{font-size:12.5px;font-weight:400;color:rgba(255,255,255,.78);letter-spacing:.03em}
+
+/* ══════════ FX ══════════ */
+.fx-in{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.fx-on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx-in{opacity:1;transform:none}}
+
+/* 히어로 포인터 글로우 */
+.hero-glow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(var(--acc),.22) 0%, rgba(var(--acc),.07) 38%, transparent 70%);
+  mix-blend-mode:screen}
+.hero-img{will-change:transform}
+.hero-content{will-change:transform,opacity}
+
+/* 로고 크롬 광택 스윕 */
+.hero-mark{position:relative;overflow:hidden}
+.hero-mark::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);animation:sheen 5.5s ease-in-out 1.4s infinite}
+@keyframes sheen{0%{left:-45%}22%{left:125%}100%{left:125%}}
+
+/* 3D 틸트 */
+.fx-tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+.fx-glare{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:overlay}
+.member-card,.disco-card,.live-poster{position:relative}
+.disco-card.fx-tilt:hover{box-shadow:0 0 0 1px rgba(var(--acc),.4), 0 26px 60px rgba(0,0,0,.62)}
+.member-card.fx-tilt:hover{box-shadow:0 0 0 1px rgba(var(--acc),.4), 0 30px 70px rgba(0,0,0,.66);z-index:4}
+.live-poster.fx-tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--acc),.4)}
+
+/* 앨범 커버 살짝 떠오르게 */
+.disco-cover{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.disco-card:hover .disco-cover{transform:scale(1.06) translateZ(30px)}
+
+/* 그리드가 틸트로 잘리지 않게 */
+.disco-grid,.member-grid{overflow:visible}
+/* 그룹 히어로: line-sub 가 앨범명이 아니라 멤버 이름이라 크기 축소 */
+body.g .hero-slogan .line-sub{font-size:clamp(15px,3.2vw,30px);letter-spacing:.01em}
+@media(max-width:640px){body.g .hero-slogan .line-sub{font-size:15px;line-height:1.5}}
+/* .bio-timeline{display:flex} 가 [hidden] 을 덮어써서 3개 국어가 동시에 보이던 버그 */
+[hidden]{display:none!important}
+
+/* ══════════ 히어로 로고 시안 ══════════ */
+.hero{align-items:stretch}
+.hero-content{width:100%;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero-va{justify-content:center;padding:110px 24px 120px}          /* 시안 A — 가운데 */
+.hero-vb{justify-content:flex-start;padding:92px 24px 0}           /* 시안 B — 머리 위 */
+.hero-content .hero-eyebrow{justify-content:center;margin-bottom:22px}
+.hero-content .hero-eyebrow::after{display:none}
+.hero-mark{padding:0;margin-bottom:24px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-va .hero-mark img{width:min(62vw,400px);height:auto}
+.hero-vb .hero-mark img{width:min(54vw,330px);height:auto}
+.hero-mark img{filter:drop-shadow(0 0 42px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(var(--acc),.3))}
+.hero-names{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:clamp(10px,1.15vw,14px);
+  letter-spacing:.32em;color:rgba(var(--acc),.8);text-transform:uppercase;line-height:1.9}
+@media(max-width:640px){
+  .hero-va{padding:90px 20px 110px}.hero-vb{padding:76px 20px 0}
+  .hero-va .hero-mark img{width:min(74vw,300px)}
+  .hero-vb .hero-mark img{width:min(62vw,250px)}
+  .hero-names{font-size:9.5px;letter-spacing:.2em}
+}
+
+/* ══════════ 공연 팝업 ══════════ */
+.pop{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:28px 20px;
+  background:rgba(3,4,5,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pop.on{display:flex;animation:popIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+.pop-box{position:relative;max-width:880px;width:100%;max-height:90vh;overflow:auto;background:#0B0D10;
+  border:1px solid rgba(var(--acc),.28);box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 90px rgba(var(--acc),.1);
+  display:grid;grid-template-columns:300px 1fr;animation:popUp .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes popUp{from{transform:translateY(28px) scale(.97)}to{transform:none}}
+@media(max-width:760px){.pop-box{grid-template-columns:1fr;max-height:88vh}}
+.pop-poster{display:block;overflow:hidden;background:#000}
+.pop-poster img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.pop-poster:hover img{transform:scale(1.05)}
+@media(max-width:760px){.pop-poster img{max-height:38vh;object-fit:contain;background:#000}}
+.pop-body{padding:40px 40px 34px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){.pop-body{padding:26px 24px 28px}}
+.pop-tag{font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(var(--acc),.8);margin-bottom:14px}
+.pop-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(30px,4.4vw,50px);line-height:1;color:#fff;margin-bottom:24px}
+.pop-rows{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.07);margin-bottom:26px}
+.pop-row{background:#0B0D10;padding:12px 16px;display:flex;gap:16px;align-items:baseline}
+.pop-row span{font-size:7.5px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.26);text-transform:uppercase;min-width:46px}
+.pop-row strong{font-size:12px;font-weight:400;color:rgba(255,255,255,.8)}
+.pop-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pop-x{position:absolute;top:12px;right:14px;z-index:3;width:34px;height:34px;border:none;cursor:pointer;
+  background:rgba(0,0,0,.5);color:rgba(255,255,255,.6);font-size:20px;line-height:1;transition:all .2s}
+.pop-x:hover{color:#fff;background:rgba(0,0,0,.8)}
+.pop-skip{font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.3);background:none;border:none;
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.pop-skip:hover{color:rgba(255,255,255,.7)}
+/* 히어로 밝기 — 로고가 가운데로 오면서 좌측 스크림이 불필요해짐 */
+.hero-img{opacity:.66}
+.hero::after{background:linear-gradient(180deg, rgba(7,8,9,.5) 0%, rgba(7,8,9,.16) 38%, rgba(7,8,9,.7) 84%, #070809 100%)}
+@media(max-width:820px){
+  .hero-img{opacity:.72;background-position:center 12%}
+  .hero::after{background:linear-gradient(180deg, rgba(7,8,9,.62) 0%, rgba(7,8,9,.14) 34%, rgba(7,8,9,.7) 82%, #070809 100%)}
+}
+
+/* ══════════ 최종 보정 ══════════ */
+/* 히어로 — PC는 시안A(가운데), 모바일은 시안B(머리 위) */
+.hero-content{justify-content:center;padding:110px 24px 120px}
+@media(max-width:900px){.hero-content{justify-content:flex-start;padding:80px 20px 0}}
+@media(max-width:900px){.hero-mark img{width:min(60vw,260px)}}
+
+/* 디스코그라피 그리드 — PC 4열로 크게, 모바일 2열 */
+.disco-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.disco-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.disco-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:400px){.disco-grid{grid-template-columns:1fr}}
+.disco-card{border:1px solid rgba(255,255,255,.07);background:#0B0D10}
+.disco-card.sel{box-shadow:0 0 0 1px rgba(var(--acc),.75),0 18px 50px rgba(0,0,0,.6)}
+.disco-meta{padding:14px 15px 16px}
+@media(max-width:760px){.disco-meta{padding:11px 12px 13px}.disco-meta-t{font-size:12px}}
+
+/* 트랙리스트 패널 (메이드웰 track-list 어휘) */
+#tlpanel{display:none;margin-top:26px;border:1px solid rgba(var(--acc),.2);background:#0B0D10;padding:34px 34px 30px;position:relative}
+#tlpanel.open{display:block;animation:tlIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes tlIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:640px){#tlpanel{padding:24px 18px 22px}}
+.tl-close{margin-top:26px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;
+  color:rgba(255,255,255,.35);background:none;border:1px solid rgba(255,255,255,.12);padding:11px 22px;cursor:pointer;transition:all .2s}
+.tl-close:hover{color:#fff;border-color:rgba(var(--acc),.5)}
+
+/* ══════════ 팝업 재설계 — 작게, 세로로 ══════════ */
+.pop-box{grid-template-columns:1fr;max-width:340px;width:auto;max-height:86vh}
+@media(max-width:760px){.pop-box{max-width:min(84vw,320px)}}
+.pop-poster img{width:100%;height:auto;object-fit:contain;max-height:none}
+@media(max-width:760px){.pop-poster img{max-height:46vh;object-fit:contain}}
+.pop-body{padding:22px 22px 24px}
+.pop-title{font-size:clamp(24px,5vw,30px);margin-bottom:16px}
+.pop-tag{font-size:7.5px;letter-spacing:.24em;margin-bottom:9px}
+.pop-rows{margin-bottom:18px}
+.pop-row{padding:9px 13px}
+.pop-row span{font-size:7px;min-width:40px}
+.pop-row strong{font-size:11px}
+.pop-cta{flex-direction:column;align-items:stretch;gap:8px}
+.pop-cta .btn-primary,.pop-cta .btn-secondary{justify-content:center;padding:13px 20px;font-size:9.5px;align-self:stretch}
+.pop-skip{align-self:center}
+.pop-x{width:30px;height:30px;font-size:17px;top:9px;right:9px}
+
+/* 탭 5개 — 모바일 가로 스크롤 */
+.tab-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+@media(max-width:900px){.tab-nav{justify-content:flex-start;padding-left:8px}
+  .tab-link{padding:14px 15px;font-size:8px;letter-spacing:.13em;white-space:nowrap}}
+
+/* ── SHOP 준비중 ── */
+.shop-soon{text-align:center;padding:80px 24px 90px;border:1px solid rgba(255,255,255,.07);background:#0B0D10}
+.shop-soon-mark img{width:64px;margin:0 auto 30px;opacity:.5}
+.shop-soon-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(28px,4vw,44px);color:#fff;margin-bottom:16px}
+.shop-soon-d{font-size:13px;line-height:2;color:rgba(255,255,255,.42);font-weight:300;margin-bottom:34px}
+
+/* ── CONTACT ── */
+.ct-wrap{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+@media(max-width:880px){.ct-wrap{grid-template-columns:1fr;gap:36px}}
+.ct-side{border:1px solid rgba(255,255,255,.07);background:#0B0D10;padding:34px 30px}
+.ct-side-k{font-size:8px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(var(--acc),.7);margin-bottom:9px}
+.ct-side-v{display:block;font-size:14px;color:rgba(255,255,255,.85);letter-spacing:.02em;
+  border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:5px;transition:all .2s;word-break:break-all}
+.ct-side-v:hover{color:rgba(var(--acc),1);border-color:rgba(var(--acc),.6)}
+.ct-side-s{font-size:12px;line-height:1.9;color:rgba(255,255,255,.4);font-weight:300}
+.ct-note{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11.5px;line-height:1.95;color:rgba(255,255,255,.32);font-weight:300}
+.ct-form{display:flex;flex-direction:column;gap:20px}
+.ct-f{display:flex;flex-direction:column;gap:9px}
+.ct-f>span{font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.ct-f input,.ct-f textarea,.ct-f select{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;
+  color:#fff;background:#0B0D10;border:1px solid rgba(255,255,255,.1);padding:14px 16px;
+  transition:border-color .2s;border-radius:0;-webkit-appearance:none;appearance:none}
+.ct-f select{background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.4) 50%),linear-gradient(135deg,rgba(255,255,255,.4) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ct-f input:focus,.ct-f textarea:focus,.ct-f select:focus{outline:none;border-color:rgba(var(--acc),.6)}
+.ct-f textarea{resize:vertical;line-height:1.8}
+.ct-form .btn-primary{align-self:flex-start;border:none;cursor:pointer;font-family:'Montserrat',sans-serif}
+.ct-hint{font-size:10.5px;color:rgba(255,255,255,.26);letter-spacing:.02em}
+/* 커버 위 텍스트는 아래 disco-meta 와 중복 → 호버 힌트만 */
+.disco-cover .disco-overlay{display:none}
+.disco-hint{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 0;text-align:center;
+  font-size:8px;font-weight:700;letter-spacing:.22em;color:rgba(var(--acc),.95);
+  background:linear-gradient(180deg,transparent,rgba(7,8,9,.9));opacity:0;transition:opacity .3s}
+.disco-card:hover .disco-hint,.disco-card.sel .disco-hint{opacity:1}
+/* 카드가 정사각(aspect-ratio:1)이라 아래 메타가 밖으로 흘러나옴 → 커버만 정사각으로 */
+.disco-card{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;overflow:visible}
+.disco-cover{aspect-ratio:1;height:auto;width:100%;position:relative;overflow:hidden}
+.disco-meta{flex:1}

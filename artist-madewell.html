@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MADEWELL — Artist</title>
+<meta name="description" content="MADEWELL — K-POP artist & producer. 3RD SOLO ALBUM MAMA : THE ETERNAL LOVE, 2026."/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth}
+body{background:#050e12;color:#fff;font-family:'Montserrat',sans-serif;overflow-x:hidden}
+
+/* ── LANG BAR ── */
+.lang-bar{position:fixed;top:22px;right:28px;z-index:300;display:flex;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:3px}
+.lang-bar button{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.38);background:none;border:none;padding:5px 10px;cursor:pointer;text-transform:uppercase;transition:all .2s;line-height:1}
+.lang-bar button.on{background:rgba(65,168,182,.9);color:#040e12}
+.lang-bar button:hover:not(.on){color:rgba(255,255,255,.8)}
+@media(max-width:640px){
+  .lang-bar{position:static;background:none;border:none;padding:0 6px 0 0;gap:1px;align-self:center;margin-left:auto}
+  .lang-bar button{padding:4px 6px;font-size:7px;letter-spacing:.06em}
+  .tab-nav{justify-content:flex-start}
+}
+
+/* ── BACK NAV ── */
+.nav-back{position:fixed;top:22px;left:28px;z-index:300;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-back:hover{color:rgba(95,200,215,.9)}
+.nav-back svg{width:14px;height:14px;opacity:.5;transition:opacity .2s}
+.nav-back:hover svg{opacity:1}
+@media(max-width:640px){.nav-back{top:14px;left:14px}}
+
+/* ── TAB NAV ── */
+.tab-nav{position:sticky;top:0;z-index:200;display:flex;justify-content:center;background:rgba(5,14,18,.95);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tab-link{font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:18px 44px;display:flex;align-items:center;gap:9px;transition:color .2s;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tab-link:hover{color:rgba(255,255,255,.65)}
+.tab-link.active{color:rgba(95,200,215,.9);border-bottom-color:rgba(95,200,215,.55)}
+.tab-badge{font-size:7px;font-weight:700;letter-spacing:.1em;color:rgba(95,200,215,.85);background:rgba(95,200,215,.1);border:1px solid rgba(95,200,215,.25);padding:2px 8px;animation:pulse 1.8s ease-in-out infinite}
+@media(max-width:640px){.tab-link{padding:14px 20px;font-size:8px;letter-spacing:.16em}.tab-badge{display:none}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 60% at 60% 40%, rgba(52,138,150,.18) 0%, transparent 60%),radial-gradient(ellipse 40% 50% at 20% 70%, rgba(30,90,100,.14) 0%, transparent 55%),linear-gradient(180deg, #050e12 0%, #0a1e24 40%, #050e12 100%)}
+/* artist_new.png 적용 */
+.hero-img{position:absolute;inset:0;z-index:1;background-image:url('images/artist_new.png');background-size:cover;background-position:center 15%;opacity:.42;-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%)}
+.hero-content{position:relative;z-index:2;padding:120px 72px 100px;max-width:900px}
+.hero-eyebrow{font-size:9px;font-weight:700;letter-spacing:.38em;color:rgba(95,200,215,.7);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::after{content:'';width:32px;height:1px;background:rgba(95,200,215,.4)}
+
+/* 히어로 — MAMA 앨범타이틀 중심 */
+.hero-album-tag{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.85vw,11px);letter-spacing:.55em;color:rgba(95,200,215,.55);text-transform:uppercase;margin-bottom:20px}
+.hero-slogan{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.92;color:#fff;letter-spacing:-.02em;margin-bottom:38px}
+.hero-slogan .line-title{display:block;font-size:clamp(11px,1.1vw,15px);font-style:normal;font-family:'Josefin Sans',sans-serif;font-weight:100;letter-spacing:.48em;color:rgba(255,255,255,.32);text-transform:uppercase;margin-bottom:14px}
+.hero-slogan .line-main{display:block;font-style:italic;font-size:clamp(52px,8.5vw,120px);color:rgba(255,255,255,.92)}
+.hero-slogan .line-sub{display:block;font-style:italic;font-size:clamp(38px,5.5vw,78px);color:rgba(95,200,215,.82);margin-top:6px}
+
+.hero-cta-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:16px 36px;background:rgba(65,168,182,.9);color:#040e12;box-shadow:0 4px 32px rgba(52,138,150,.5);transition:all .28s;cursor:pointer;border:none;font-family:'Montserrat',sans-serif}
+.btn-primary:hover{background:rgba(80,185,200,1);box-shadow:0 8px 44px rgba(52,138,150,.75);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:15px 28px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.14);transition:all .28s;cursor:pointer}
+.btn-secondary:hover{color:#fff;border-color:rgba(95,200,215,.4);background:rgba(95,200,215,.06)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.18);text-transform:uppercase;animation:scrollBounce 2s ease-in-out infinite}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-scroll svg{width:16px;height:16px;opacity:.3}
+@media(max-width:768px){.hero-content{padding:100px 28px 80px}.hero-slogan .line-main{font-size:clamp(42px,13vw,72px)}.hero-slogan .line-sub{font-size:clamp(30px,9vw,52px)}}
+
+/* ── ABOUT — 2컬럼 스튜디오 포맷 ── */
+.about-wrap{display:grid;grid-template-columns:420px 1fr;gap:0;min-height:70vh;align-items:stretch}
+@media(max-width:960px){.about-wrap{grid-template-columns:1fr}}
+
+/* 좌: 사진 2장 세로 스택 */
+.artist-photo-col{position:relative;overflow:hidden}
+.artist-photo-single{width:100%;height:100%;background-image:url('images/artist_new.png');background-size:cover;background-position:center 15%;opacity:.88;transition:transform .6s, opacity .4s;filter:brightness(0.9) contrast(1.04) saturate(0.88)}
+.artist-photo-col:hover .artist-photo-single{transform:scale(1.03);opacity:.95}
+.artist-photo-col::after{content:'';position:absolute;inset:0;background:linear-gradient(to right, rgba(5,14,18,.05) 0%, transparent 32%, rgba(5,14,18,.92) 96%),linear-gradient(to bottom, transparent 68%, rgba(5,14,18,.25) 100%);pointer-events:none;z-index:1}
+@media(max-width:960px){.artist-photo-col::after{background:linear-gradient(to bottom, transparent 60%, #050e12 100%)}.artist-photo-col{min-height:380px}}
+
+/* 우: 바이오 */
+.artist-bio{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+@media(max-width:768px){.artist-bio{padding:48px 28px}}
+.bio-eyebrow{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.85vw,11px);letter-spacing:.52em;color:rgba(95,200,215,.55);text-transform:uppercase;margin-bottom:10px}
+.bio-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4vw,58px);color:#fff;line-height:1.0;margin-bottom:8px;letter-spacing:-.01em}
+.bio-title em{font-style:italic;color:rgba(95,200,215,.85)}
+.bio-sub-role{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:clamp(9px,.9vw,11px);letter-spacing:.4em;color:rgba(255,255,255,.22);text-transform:uppercase;margin-bottom:32px}
+
+/* 스킬 태그 */
+.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.bio-tag{font-size:9px;font-weight:600;letter-spacing:.14em;padding:5px 14px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.38);text-transform:uppercase}
+
+/* 스탯 그리드 */
+.bio-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);margin-bottom:40px}
+.bio-stat{padding:18px 12px;text-align:center;background:#050e12}
+.bio-stat-num{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(20px,2.2vw,30px);color:rgba(95,200,215,.8);line-height:1;margin-bottom:6px}
+.bio-stat-label{font-size:8px;color:rgba(255,255,255,.22);letter-spacing:.16em;text-transform:uppercase;line-height:1.4}
+@media(max-width:480px){.bio-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* 타임라인 */
+.bio-timeline{display:flex;flex-direction:column;gap:12px}
+.bio-tl-row{display:flex;gap:16px;align-items:flex-start}
+.bio-tl-year{font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(95,200,215,.65);min-width:36px;margin-top:2px}
+.bio-tl-dot{width:5px;height:5px;border-radius:50%;background:rgba(95,200,215,.35);margin-top:5px;flex-shrink:0}
+.bio-tl-text{font-size:11.5px;color:rgba(255,255,255,.38);line-height:1.7;font-weight:300}
+.bio-tl-text strong{color:rgba(255,255,255,.55);font-weight:500}
+.bio-tl-sub{font-size:10px;color:rgba(255,255,255,.2);margin-top:2px}
+
+/* ── TEAL DIVIDER ── */
+.teal-divider{height:1px;background:linear-gradient(to right,transparent,rgba(95,200,215,.1) 20%,rgba(95,200,215,.22) 50%,rgba(95,200,215,.1) 80%,transparent);margin:0 72px}
+@media(max-width:768px){.teal-divider{margin:0 28px}}
+
+/* ── FOOTER ── */
+.artist-footer{padding:60px 72px 48px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+@media(max-width:640px){.artist-footer{padding:48px 28px;flex-direction:column;text-align:center}}
+.footer-brand{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:11px;letter-spacing:.44em;color:rgba(255,255,255,.22);text-transform:uppercase}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:center}
+.footer-links a{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.18);transition:color .2s;display:flex;align-items:center;gap:6px}
+.footer-links a:hover{color:rgba(95,200,215,.7)}
+.footer-links a svg{width:12px;height:12px;opacity:.6}
+</style>
+</head>
+<body>
+
+<!-- NAV BACK -->
+<a class="nav-back" href="artist.html">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
+  ARTIST
+</a>
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <a class="tab-link active" href="artist-madewell.html">ABOUT</a>
+  <a class="tab-link" href="artist-music.html">MUSIC</a>
+  <a class="tab-link" href="artist-shop.html">SHOP</a>
+  <div class="lang-bar">
+    <button onclick="setLang('ko')" class="on">KO</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ja')">JP</button>
+    <button onclick="setLang('zh')">ZH</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="h-eyebrow">MADEWELL · 3RD SOLO ALBUM · 2026</div>
+    <h1 class="hero-slogan">
+      <span class="line-title" id="h-album-tag">3RD SOLO ALBUM</span>
+      <span class="line-main" id="h-line1">MAMA</span>
+      <span class="line-sub" id="h-line2">THE ETERNAL LOVE</span>
+    </h1>
+    <div class="hero-cta-wrap">
+      <a class="btn-primary" href="artist-shop.html" id="h-cta-1">ORDER NOW →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 4v16M4 16l4 4 4-4"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- ABOUT SECTION — 스튜디오 포맷 -->
+<div class="about-wrap">
+  <div class="artist-photo-col">
+    <div class="artist-photo-single"></div>
+  </div>
+  <div class="artist-bio">
+    <div class="bio-eyebrow">Producer · Artist</div>
+    <h2 class="bio-title" id="bio-title">MADEWELL</h2>
+    <div class="bio-sub-role" id="bio-role">Music Producer · Artist · Engineer</div>
+
+    <div class="bio-tags" id="bio-tags">
+      <span class="bio-tag">작곡</span>
+      <span class="bio-tag">편곡</span>
+      <span class="bio-tag">작사</span>
+      <span class="bio-tag">피아노</span>
+      <span class="bio-tag">기타</span>
+      <span class="bio-tag">베이스</span>
+      <span class="bio-tag">드럼</span>
+      <span class="bio-tag">JLPT 1급</span>
+    </div>
+
+    <div class="bio-stats">
+      <div class="bio-stat">
+        <div class="bio-stat-num">100+</div>
+        <div class="bio-stat-label" id="stat1">KOMCA</div>
+      </div>
+      <div class="bio-stat">
+        <div class="bio-stat-num">9위</div>
+        <div class="bio-stat-label" id="stat2">오리콘 솔로</div>
+      </div>
+      <div class="bio-stat">
+        <div class="bio-stat-num">20+</div>
+        <div class="bio-stat-label" id="stat3">일본 콘서트</div>
+      </div>
+      <div class="bio-stat">
+        <div class="bio-stat-num">19+</div>
+        <div class="bio-stat-label" id="stat4">년 경력</div>
+      </div>
+    </div>
+
+    <div class="bio-timeline" id="bio-timeline">
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2007</div>
+        <div class="bio-tl-dot"></div>
+        <div><div class="bio-tl-text"><strong>타키온</strong> — 3인조 아이돌 메인보컬 데뷔</div></div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2011</div>
+        <div class="bio-tl-dot"></div>
+        <div><div class="bio-tl-text"><strong>엔트레인</strong> — 5인조 아이돌 리더 · 보컬 데뷔</div></div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2014</div>
+        <div class="bio-tl-dot"></div>
+        <div><div class="bio-tl-text"><strong>빅플로 BIGFLO</strong> — 6인조 아이돌 리더 · 메인보컬 · 프로듀서 데뷔</div></div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2018</div>
+        <div class="bio-tl-dot"></div>
+        <div><div class="bio-tl-text"><strong>(주)스튜디오J2K</strong> 설립</div></div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2020</div>
+        <div class="bio-tl-dot"></div>
+        <div>
+          <div class="bio-tl-text"><strong>(주)MADEWELL MUSIC</strong> 법인설립 · 대표 프로듀서</div>
+          <div class="bio-tl-sub">스튜디오 오픈 · 서울 강남구 역삼동</div>
+        </div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2023</div>
+        <div class="bio-tl-dot"></div>
+        <div>
+          <div class="bio-tl-text"><strong>WE:A (元 BIGFLO)</strong> 결성 · 리더 · 메인보컬</div>
+          <div class="bio-tl-sub">1st Single &amp; Japan Single「24/7」발매</div>
+        </div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2025</div>
+        <div class="bio-tl-dot"></div>
+        <div>
+          <div class="bio-tl-text"><strong>Still UNFINISHED</strong> — 일본 솔로 정규 2집</div>
+          <div class="bio-tl-sub">일본 단독 콘서트</div>
+        </div>
+      </div>
+      <div class="bio-tl-row">
+        <div class="bio-tl-year">2026</div>
+        <div class="bio-tl-dot"></div>
+        <div>
+          <div class="bio-tl-text"><strong>MAMA : THE ETERNAL LOVE</strong> — 3rd Solo Album</div>
+          <div class="bio-tl-sub">2026.09.09 발매</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="teal-divider"></div>
+
+<!-- FOOTER -->
+<footer class="artist-footer">
+  <div class="footer-brand">MADEWELL</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/madewellmusic_official" target="_blank">
+      <!-- Instagram icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span id="fl-insta">Instagram</span>
+    </a>
+    <a href="mixing-mastering-landing.html">
+      <!-- Studio icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span id="fl-studio">Studio</span>
+    </a>
+    <a href="lesson-landing.html">
+      <!-- Lesson icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span id="fl-lesson">Lesson</span>
+    </a>
+    <a href="index.html">
+      <!-- Home icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/><rect x="9" y="14" width="6" height="7"/></svg>
+      <span id="fl-home">Home</span>
+    </a>
+  </div>
+</footer>
+
+<script>
+const T = {
+  ko:{
+    'h-eyebrow':'MADEWELL · 3RD SOLO ALBUM · 2026',
+    'h-album-tag':'3RD SOLO ALBUM',
+    'h-line1':'MAMA','h-line2':'THE ETERNAL LOVE',
+    'h-cta-1':'지금 구매하기 →',
+    'bio-title':'MADEWELL',
+    'bio-role':'Music Producer · Artist · Engineer',
+    'bio-tags':'<span class="bio-tag">작곡</span><span class="bio-tag">편곡</span><span class="bio-tag">작사</span><span class="bio-tag">피아노</span><span class="bio-tag">기타</span><span class="bio-tag">베이스</span><span class="bio-tag">드럼</span><span class="bio-tag">JLPT 1급</span>',
+    'stat1':'KOMCA 등록곡','stat2':'오리콘 솔로','stat3':'일본 콘서트','stat4':'년 경력',
+    'fl-insta':'Instagram','fl-studio':'스튜디오','fl-lesson':'레슨','fl-home':'홈',
+  },
+  en:{
+    'h-eyebrow':'MADEWELL · 3RD SOLO ALBUM · 2026',
+    'h-album-tag':'3RD SOLO ALBUM',
+    'h-line1':'MAMA','h-line2':'THE ETERNAL LOVE',
+    'h-cta-1':'ORDER NOW →',
+    'bio-title':'MADEWELL',
+    'bio-role':'Music Producer · Artist · Engineer',
+    'bio-tags':'<span class="bio-tag">Compose</span><span class="bio-tag">Arrange</span><span class="bio-tag">Lyricist</span><span class="bio-tag">Piano</span><span class="bio-tag">Guitar</span><span class="bio-tag">Bass</span><span class="bio-tag">Drums</span><span class="bio-tag">JLPT N1</span>',
+    'stat1':'KOMCA Songs','stat2':'Oricon Solo','stat3':'Japan Lives','stat4':'Yrs Career',
+    'bio-timeline':'<div class="bio-tl-row"><div class="bio-tl-year">2007</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Takeon</strong> — Main Vocalist, 3-member idol group debut</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2011</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Entrain</strong> — Leader &amp; Vocalist, 5-member idol group debut</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2014</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>BIGFLO</strong> — Leader, Main Vocalist &amp; Producer, 6-member idol group debut</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2018</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Studio J2K Co., Ltd.</strong> — Founded</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2020</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MADEWELL MUSIC Co., Ltd.</strong> — Founded · CEO &amp; Head Producer</div><div class="bio-tl-sub">Studio Open · Yeoksam-dong, Gangnam-gu, Seoul</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2023</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>WE:A (formerly BIGFLO)</strong> — Formed · Leader · Main Vocalist</div><div class="bio-tl-sub">1st Single &amp; Japan Single「24/7」released</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2025</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Still UNFINISHED</strong> — 2nd Japan Solo Full Album</div><div class="bio-tl-sub">Solo Concert · 100 copies sold out</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2026</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MAMA : THE ETERNAL LOVE</strong> — 3rd Solo Album</div><div class="bio-tl-sub">Released 2026.09.09</div></div></div>',
+    'fl-insta':'Instagram','fl-studio':'Studio','fl-lesson':'Lesson','fl-home':'Home',
+  },
+  ja:{
+    'h-eyebrow':'MADEWELL · 3rdソロアルバム · 2026',
+    'h-album-tag':'3RD SOLO ALBUM',
+    'h-line1':'MAMA','h-line2':'THE ETERNAL LOVE',
+    'h-cta-1':'今すぐ購入 →',
+    'bio-title':'MADEWELL',
+    'bio-role':'Music Producer · Artist · Engineer',
+    'bio-tags':'<span class="bio-tag">作曲</span><span class="bio-tag">編曲</span><span class="bio-tag">作詞</span><span class="bio-tag">ピアノ</span><span class="bio-tag">ギター</span><span class="bio-tag">ベース</span><span class="bio-tag">ドラム</span><span class="bio-tag">JLPT N1</span>',
+    'stat1':'KOMCA登録曲','stat2':'オリコン ソロ','stat3':'日本ライブ','stat4':'年のキャリア',
+    'bio-timeline':'<div class="bio-tl-row"><div class="bio-tl-year">2007</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>タカオン</strong> — 3人組アイドル メインボーカルデビュー</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2011</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>エントレイン</strong> — 5人組アイドル リーダー・ボーカルデビュー</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2014</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>BIGFLO</strong> — 6人組アイドル リーダー・メインボーカル・プロデューサーデビュー</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2018</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>スタジオJ2K株式会社</strong> — 設立</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2020</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MADEWELL MUSIC株式会社</strong> — 法人設立・代表プロデューサー</div><div class="bio-tl-sub">スタジオオープン・ソウル 江南区 驛三洞</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2023</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>WE:A（元BIGFLO）</strong> — 結成・リーダー・メインボーカル</div><div class="bio-tl-sub">1stシングル &amp; Japanシングル「24/7」発売</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2025</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Still UNFINISHED</strong> — 日本ソロ正規2集</div><div class="bio-tl-sub">ソロコンサート・100枚完売</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2026</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MAMA : THE ETERNAL LOVE</strong> — 3rdソロアルバム</div><div class="bio-tl-sub">2026.09.09 発売</div></div></div>',
+    'fl-insta':'Instagram','fl-studio':'スタジオ','fl-lesson':'レッスン','fl-home':'ホーム',
+  },
+  zh:{
+    'h-eyebrow':'MADEWELL · 第3張個人專輯 · 2026',
+    'h-album-tag':'3RD SOLO ALBUM',
+    'h-line1':'MAMA','h-line2':'THE ETERNAL LOVE',
+    'h-cta-1':'立即購買 →',
+    'bio-title':'MADEWELL',
+    'bio-role':'Music Producer · Artist · Engineer',
+    'bio-tags':'<span class="bio-tag">作曲</span><span class="bio-tag">編曲</span><span class="bio-tag">作詞</span><span class="bio-tag">鋼琴</span><span class="bio-tag">吉他</span><span class="bio-tag">貝斯</span><span class="bio-tag">鼓組</span><span class="bio-tag">JLPT N1</span>',
+    'stat1':'KOMCA登錄曲','stat2':'Oricon個人榜','stat3':'日本演唱會','stat4':'年資歷',
+    'bio-timeline':'<div class="bio-tl-row"><div class="bio-tl-year">2007</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Takeon</strong> — 3人組偶像團體 主唱出道</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2011</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Entrain</strong> — 5人組偶像團體 隊長・主唱出道</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2014</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>BIGFLO</strong> — 6人組偶像團體 隊長・主唱・製作人出道</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2018</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Studio J2K有限公司</strong> — 成立</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2020</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MADEWELL MUSIC有限公司</strong> — 成立・首席製作人</div><div class="bio-tl-sub">錄音室開業・首爾 江南區 驛三洞</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2023</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>WE:A（前BIGFLO）</strong> — 成立・隊長・主唱</div><div class="bio-tl-sub">1st Single &amp; Japan Single「24/7」發行</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2025</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>Still UNFINISHED</strong> — 日本個人正規2輯</div><div class="bio-tl-sub">日本單獨演唱會 · 100張完售</div></div></div><div class="bio-tl-row"><div class="bio-tl-year">2026</div><div class="bio-tl-dot"></div><div><div class="bio-tl-text"><strong>MAMA : THE ETERNAL LOVE</strong> — 第3張個人專輯</div><div class="bio-tl-sub">2026.09.09 發行</div></div></div>',
+    'fl-insta':'Instagram','fl-studio':'錄音室','fl-lesson':'音樂課程','fl-home':'首頁',
+  }
+};
+let currentLang = 'ko';
+function setLang(lang) {
+  currentLang = lang;
+  try{localStorage.setItem('mw-lang', lang);}catch(e){}
+  document.querySelectorAll('.lang-bar button').forEach(b=>{
+    const btnLang = b.textContent.trim().toLowerCase();
+    const mapped = btnLang === 'jp' ? 'ja' : btnLang;
+    b.classList.toggle('on', mapped === lang);
+  });
+  const t = T[lang]||T.ko;
+  Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[id];});
+}
+(function(){
+  let saved='ko';try{saved=localStorage.getItem('mw-lang')||'ko';}catch(e){}
+  if(saved!=='ko')setLang(saved);
+  else document.querySelectorAll('.lang-bar button').forEach(b=>{b.classList.toggle('on',b.textContent.trim()==='KO');});
+})();
+</script>
+</body>
+</html>

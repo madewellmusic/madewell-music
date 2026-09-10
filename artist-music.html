@@ -114,15 +114,15 @@ body{background:#050e12;color:#fff;font-family:'Montserrat',sans-serif;overflow-
 <body>
 
 <!-- NAV BACK -->
-<a class="nav-back" href="index.html">
+<a class="nav-back" href="artist.html">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
-  MADEWELL
+  ARTIST
 </a>
 <!-- TAB NAV -->
 <nav class="tab-nav">
-  <a class="tab-link" href="artist.html">ABOUT</a>
+  <a class="tab-link" href="artist-madewell.html">ABOUT</a>
   <a class="tab-link active" href="artist-music.html">MUSIC</a>
-  <a class="tab-link" href="artist-shop.html">SHOP <span class="tab-badge">● PRE-ORDER</span></a>
+  <a class="tab-link" href="artist-shop.html">SHOP <span class="tab-badge">● OUT NOW</span></a>
   <div class="lang-bar">
     <button onclick="setLang('ko')" class="on">KO</button>
     <button onclick="setLang('en')">EN</button>
@@ -144,23 +144,23 @@ body{background:#050e12;color:#fff;font-family:'Montserrat',sans-serif;overflow-
 
   <div class="disco-grid">
 
-    <!-- 3집 MAMA : THE ETERNAL LOVE — COMING SOON -->
+    <!-- 3집 MAMA : THE ETERNAL LOVE — OUT NOW 2026.09.09 -->
     <div class="disco-card">
       <div class="disco-cover" style="background-image:url('images/MAMA앨범 컨셉사진들/메인자켓 1.png')"></div>
       <div class="disco-soon-wrap">
-        <span class="disco-soon" id="dc1-soon">COMING SOON</span>
-        <span class="disco-date">2026. 06</span>
+        <span class="disco-soon" id="dc1-soon">OUT NOW</span>
+        <span class="disco-date">2026. 09. 09</span>
       </div>
       <div class="disco-overlay">
         <div class="disco-year">2026</div>
         <div class="disco-name">MAMA : THE ETERNAL LOVE</div>
-        <div class="disco-type" id="dc1-type">3RD SOLO · 2026.06</div>
+        <div class="disco-type" id="dc1-type">3RD SOLO · 2026.09.09</div>
       </div>
     </div>
 
     <!-- 2집 Still UNFINISHED -->
     <div class="disco-card">
-      <div class="disco-cover" style="background-image:url('images/STILL UNFINIHSED 앨범자료/앨범표지.jpg')"></div>
+      <div class="disco-cover" style="background-image:url('images/web/still_unfinished_cover.jpg')"></div>
       <div class="disco-overlay">
         <div class="disco-year">2025</div>
         <div class="disco-name">Still UNFINISHED</div>
@@ -189,11 +189,6 @@ body{background:#050e12;color:#fff;font-family:'Montserrat',sans-serif;overflow-
   <div class="tracklist-header">
     <div class="tracklist-album">MAMA : THE ETERNAL LOVE</div>
     <div class="tracklist-meta" id="tl1-meta">11 tracks · 3 title tracks</div>
-  </div>
-
-  <div class="unreleased-banner" style="margin-bottom:32px">
-    <div class="unreleased-dot"></div>
-    <div class="unreleased-text" id="unreleased-msg">발매 예정 2026.06 — Pre-order open May 8</div>
   </div>
 
   <div class="track-list">
@@ -410,10 +405,9 @@ const T = {
     'ph-eyebrow':'MADEWELL · DISCOGRAPHY',
     'ph-title':'Music &amp; <em>Albums</em>',
     'disco-label':'Discography','disco-title':'지난 <em>앨범들</em>',
-    'dc1-soon':'COMING SOON','dc1-type':'3RD SOLO · 2026.06',
+    'dc1-soon':'OUT NOW','dc1-type':'3RD SOLO · 2026.09.09',
     'dc2-type':'2ND SOLO · 완판','dc3-type':'1ST SOLO',
     'tl1-label':'3집 솔로 앨범','tl1-meta':'11 tracks · 타이틀 3곡',
-    'unreleased-msg':'발매 예정 2026.06 — Pre-order open May 8',
     'title-badge':'타이틀','title-badge2':'타이틀','title-badge3':'타이틀',
     'title-badge4':'타이틀','title-sub1':'타이틀곡',
     'jp-sub':'일본어 트랙',
@@ -425,10 +419,9 @@ const T = {
     'ph-eyebrow':'MADEWELL · DISCOGRAPHY',
     'ph-title':'Music &amp; <em>Albums</em>',
     'disco-label':'Discography','disco-title':'<em>Albums</em>',
-    'dc1-soon':'COMING SOON','dc1-type':'3RD SOLO · 2026.06',
+    'dc1-soon':'OUT NOW','dc1-type':'3RD SOLO · 2026.09.09',
     'dc2-type':'2ND SOLO · SOLD OUT','dc3-type':'1ST SOLO',
     'tl1-label':'3rd Solo Album','tl1-meta':'11 tracks · 3 title tracks',
-    'unreleased-msg':'Releasing 2026.06 — Pre-order open May 8',
     'title-badge':'Title','title-badge2':'Title','title-badge3':'Title',
     'title-badge4':'Title','title-sub1':'Title Track',
     'jp-sub':'Japanese Track',
@@ -440,10 +433,9 @@ const T = {
     'ph-eyebrow':'MADEWELL · DISCOGRAPHY',
     'ph-title':'Music &amp; <em>Albums</em>',
     'disco-label':'Discography','disco-title':'<em>アルバム</em>',
-    'dc1-soon':'COMING SOON','dc1-type':'3RDソロ · 2026.06',
+    'dc1-soon':'OUT NOW','dc1-type':'3RDソロ · 2026.09.09',
     'dc2-type':'2NDソロ · 完売','dc3-type':'1STソロ',
     'tl1-label':'3rdソロアルバム','tl1-meta':'11曲 · タイトル曲3曲',
-    'unreleased-msg':'発売予定 2026.06 — 先行予約 5月8日オープン',
     'title-badge':'タイトル','title-badge2':'タイトル','title-badge3':'タイトル',
     'title-badge4':'タイトル','title-sub1':'タイトル曲',
     'jp-sub':'日本語トラック',
@@ -455,10 +447,9 @@ const T = {
     'ph-eyebrow':'MADEWELL · DISCOGRAPHY',
     'ph-title':'Music &amp; <em>Albums</em>',
     'disco-label':'唱片目錄','disco-title':'<em>專輯</em>',
-    'dc1-soon':'即將發行','dc1-type':'第3張個人專輯 · 2026.06',
+    'dc1-soon':'現已發行','dc1-type':'第3張個人專輯 · 2026.09.09',
     'dc2-type':'第2張個人專輯 · 售罄','dc3-type':'第1張個人專輯',
     'tl1-label':'第3張個人專輯','tl1-meta':'11首曲目 · 3首主打歌',
-    'unreleased-msg':'預計2026.06發行 — 預購開始 5月8日',
     'title-badge':'主打','title-badge2':'主打','title-badge3':'主打',
     'title-badge4':'主打','title-sub1':'主打歌',
     'jp-sub':'日文歌曲',

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MEMBERS — BIGFLO</title>
+<meta name="description" content="BIGFLO 멤버 — JUNGKYUN(MADEWELL) · RON · KICHUN · Z-UK."/>
+<meta property="og:title" content="MEMBERS — BIGFLO"/>
+<meta property="og:description" content="BIGFLO 멤버 — JUNGKYUN(MADEWELL) · RON · KICHUN · Z-UK."/>
+<meta property="og:image" content="images/bigflo/group_main.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="bigflo.css"/>
+</head>
+<body class="g">
+
+<a class="nav-back" href="artist.html">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
+  ARTIST
+</a>
+<nav class="tab-nav">
+  <a class="tab-link" href="bigflo.html">ABOUT</a>
+  <a class="tab-link active" href="bigflo-members.html">MEMBERS</a>
+  <a class="tab-link" href="bigflo-music.html">DISCOGRAPHY</a>
+  <a class="tab-link" href="bigflo-shop.html">SHOP</a>
+  <a class="tab-link" href="bigflo-contact.html">CONTACT</a>
+  <div class="lang-bar">
+    <button onclick="setLang('ko')" class="on">KO</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ja')">JP</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">BIGFLO · MEMBERS</div>
+  <h1 class="page-title">Members</h1>
+</div>
+
+<section class="section" style="padding-top:0">
+  <div class="member-grid" id="members"></div>
+</section>
+
+<footer class="artist-footer">
+  <div class="footer-brand">BIGFLO</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/bigflo_official" target="_blank" rel="noopener">Instagram</a>
+    <a href="artist-madewell.html">MADEWELL</a>
+    <a href="artist.html">Artist</a>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="bigflo-data.js"></script>
+<script src="bigflo.js"></script>
+<script src="bigflo-fx.js"></script>
+<script>window.BF_PAGE=function(){BF_UI.renderMembers('members');};</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CONTACT — BIGFLO</title>
+<meta name="description" content="BIGFLO 문의 — madewellofficial@gmail.com"/>
+<meta property="og:title" content="CONTACT — BIGFLO"/><meta property="og:description" content="BIGFLO 문의 — madewellofficial@gmail.com"/>
+<meta property="og:image" content="images/bigflo/group_main.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="bigflo.css"/>
+</head>
+<body class="g">
+
+<a class="nav-back" href="artist.html">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg>
+  ARTIST
+</a>
+<nav class="tab-nav">
+  <a class="tab-link" href="bigflo.html">ABOUT</a>
+  <a class="tab-link" href="bigflo-members.html">MEMBERS</a>
+  <a class="tab-link" href="bigflo-music.html">DISCOGRAPHY</a>
+  <a class="tab-link" href="bigflo-shop.html">SHOP</a>
+  <a class="tab-link active" href="bigflo-contact.html">CONTACT</a>
+  <div class="lang-bar">
+    <button onclick="setLang('ko')" class="on">KO</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ja')">JP</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">BIGFLO · CONTACT</div>
+  <h1 class="page-title">Get in <em>Touch</em></h1>
+</div>
+
+<section class="section" style="padding-top:0">
+  <div class="ct-wrap">
+    <div class="ct-side">
+      <div class="ct-side-k">Email</div>
+      <a class="ct-side-v" href="mailto:madewellofficial@gmail.com">madewellofficial@gmail.com</a>
+      <div class="ct-side-k" style="margin-top:30px">Instagram</div>
+      <a class="ct-side-v" href="https://instagram.com/bigflo_official" target="_blank" rel="noopener">@bigflo_official</a>
+      <div class="ct-side-k" style="margin-top:30px">Management</div>
+      <div class="ct-side-s">MADEWELL MUSIC Co., Ltd.<br/>Yeoksam-dong, Gangnam-gu, Seoul</div>
+      <div class="ct-note" data-lang="ko">공연 · 섭외 · 광고 · 취재 · 협업 문의를 받습니다.</div>
+      <div class="ct-note" data-lang="en" hidden>Booking, press, advertising and collaboration enquiries.</div>
+      <div class="ct-note" data-lang="ja" hidden>公演・出演・広告・取材・コラボのお問い合わせ。</div>
+    </div>
+
+    <form class="ct-form" onsubmit="return ctSend(event)">
+      <label class="ct-f"><span data-lang="ko">이름 / 회사</span><span data-lang="en" hidden>Name / Company</span><span data-lang="ja" hidden>お名前・会社名</span>
+        <input id="ct-name" type="text" required/></label>
+      <label class="ct-f"><span>Email</span><input id="ct-mail" type="email" required/></label>
+      <label class="ct-f"><span data-lang="ko">문의 종류</span><span data-lang="en" hidden>Subject</span><span data-lang="ja" hidden>お問い合わせ種別</span>
+        <select id="ct-type">
+          <option>Booking / 공연 섭외</option>
+          <option>Press / 취재</option>
+          <option>Advertising / 광고 · 협찬</option>
+          <option>Collaboration / 협업</option>
+          <option>Goods / 앨범 · 굿즈</option>
+          <option>Other / 기타</option>
+        </select></label>
+      <label class="ct-f"><span data-lang="ko">내용</span><span data-lang="en" hidden>Message</span><span data-lang="ja" hidden>内容</span>
+        <textarea id="ct-msg" rows="7" required></textarea></label>
+      <button class="btn-primary" type="submit">SEND &nbsp;&rarr;</button>
+      <div class="ct-hint" data-lang="ko">보내기를 누르면 메일 앱이 열리며 내용이 자동으로 채워집니다.</div>
+      <div class="ct-hint" data-lang="en" hidden>Pressing send opens your mail app with the message filled in.</div>
+      <div class="ct-hint" data-lang="ja" hidden>送信を押すとメールアプリが開き、内容が自動入力されます。</div>
+    </form>
+  </div>
+</section>
+
+<footer class="artist-footer">
+  <div class="footer-brand">BIGFLO</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/bigflo_official" target="_blank" rel="noopener">Instagram</a>
+    <a href="bigflo-contact.html">Contact</a>
+    <a href="artist-madewell.html">MADEWELL</a>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="bigflo-data.js"></script>
+<script src="bigflo.js"></script>
+<script src="bigflo-fx.js"></script>
+<script>
+function ctSend(e){
+  e.preventDefault();
+  var n=document.getElementById('ct-name').value, m=document.getElementById('ct-mail').value,
+      t=document.getElementById('ct-type').value, b=document.getElementById('ct-msg').value;
+  var subject='[BIGFLO] '+t+' - '+n;
+  var body='이름/회사: '+n+'\n회신 이메일: '+m+'\n문의 종류: '+t+'\n\n'+b;
+  window.location.href='mailto:'+BF.contact.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  return false;
+}
+window.BF_PAGE=function(){
+  document.querySelectorAll('[data-lang]').forEach(function(e){e.hidden=(e.dataset.lang!==BF_UI.lang);});
+};
+</script>
+</body>
+</html>
