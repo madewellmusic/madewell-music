@@ -31,3 +31,11 @@ ONON_제휴카드뉴스_v1/
 *.pptx
 JUNGKYUN_MADEWELL_AVEC_INSTRUCTOR_PORTFOLIO_2026*.pdf
 MADEWELL_PRODUCER_PROFILE_2026.pdf
+
+# ── macOS NFD 표기 (같은 폴더의 실제 파일명) ──
+빅플로 자료/
+한글버전 캐러셀/
+사용할 이미지들/
+
+# ── 공개하면 안 되는 것 ──
+*도장*.png
