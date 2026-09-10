@@ -81,3 +81,44 @@ const BF = {
 
   contact:{ email:'madewellofficial@gmail.com', insta:'bigflo_official' }
 };
+
+/* ── 스트리밍 플랫폼 ──
+   각 앨범에 직접 링크(sp/ap/yt/gn/vb)를 채우면 그게 우선.
+   비어 있으면 아래 검색 URL 로 자동 연결된다(항상 동작, 관리 불필요). */
+BF.platforms = [
+  {k:'melon', name:'Melon',        s:'https://www.melon.com/search/total/index.htm?q='},
+  {k:'sp',    name:'Spotify',      s:'https://open.spotify.com/search/'},
+  {k:'ap',    name:'Apple Music',  s:'https://music.apple.com/kr/search?term='},
+  {k:'yt',    name:'YouTube Music',s:'https://music.youtube.com/search?q='},
+  {k:'gn',    name:'Genie',        s:'https://www.genie.co.kr/search/searchMain?query='},
+  {k:'vb',    name:'NAVER VIBE',   s:'https://vibe.naver.com/search?query='}
+];
+BF.artistOf = { group:'빅플로', zuk:'Z-UK 지욱', ron:'론 RON' };
+
+/* ── 공지 (NOTICE) — 위가 최신 ── */
+BF.notices = [
+  {
+    date:'2026.09.09', cat:'LIVE',
+    title:{ko:'BIGFLO 2026 LIVE IN JAPAN 「COME BACK HOME」 개최 안내',
+           en:'BIGFLO 2026 LIVE IN JAPAN "COME BACK HOME"',
+           ja:'BIGFLO 2026 LIVE IN JAPAN「COME BACK HOME」開催のお知らせ'},
+    body:{ko:'10년 만에 다시 일본에서 만납니다. 1부·2부 두 차례 공연으로 진행됩니다.',
+          en:'We meet again in Japan after ten years. Two shows, matinee and evening.',
+          ja:'10年ぶりに日本でお会いします。昼夜2回公演です。'},
+    poster:'concert_poster.jpg',
+    rows:[['Date','2026. 11. 28'],['Venue','Kabukicho Theater'],
+          ['Time','1st 14:00 / 2nd 18:00'],['Cast','Jungkyun · Ron · Z-UK · Kichun']],
+    cta:{label:{ko:'예매하기',en:'Get Tickets',ja:'チケット'}, url:'https://kissent.jp/contents/1108777'},
+    gold:true
+  },
+  {
+    date:'2026.09.09', cat:'NEWS',
+    title:{ko:'그룹명을 BIGFLO 로 되찾았습니다',
+           en:'The name BIGFLO is ours again',
+           ja:'グループ名を BIGFLO に戻しました'},
+    body:{ko:'2026년, 다시 BIGFLO 라는 이름으로 활동합니다. 그동안 WE:A 를 응원해주신 모든 분들께 감사드립니다.',
+          en:'From 2026 we are BIGFLO again. Thank you to everyone who stood by WE:A.',
+          ja:'2026年、ふたたび BIGFLO として活動します。WE:A を応援してくださった皆さまに感謝します。'},
+    poster:'', rows:[], cta:null
+  }
+];

@@ -14,26 +14,31 @@ let L='ko'; try{L=localStorage.getItem('mw-lang')||'ko';}catch(e){} if(!T[L])L='
 const t=k=>(T[L]||T.ko)[k];
 const pick=o=>!o?'':(typeof o==='string'?o:(o[L]||o.ko||''));
 
-const SV=[['melon',a=>a.melon?'https://www.melon.com/album/detail.htm?albumId='+a.melon:''],
-          ['spotify',a=>a.sp],['apple',a=>a.ap],['yt music',a=>a.yt]];
-function listen(a,stop){
-  const it=SV.map(([n,f])=>{const u=f(a);return u?'<a class="sv" href="'+u+'" target="_blank" rel="noopener"'+
-    (stop?' onclick="event.stopPropagation()"':'')+'>'+n.toUpperCase()+'</a>':'';}).filter(Boolean);
-  return it.length?it.join(''):'';
+function albumURL(a,p,key){
+  if(p.k==='melon' && a.melon) return 'https://www.melon.com/album/detail.htm?albumId='+a.melon;
+  if(a[p.k]) return a[p.k];
+  var artist = (BF.artistOf&&BF.artistOf[key]) || 'BIGFLO';
+  if(a.wea) artist = 'WE:A 위아';
+  return p.s + encodeURIComponent(artist+' '+a.t);
+}
+function listen(a,key){
+  return '<div class="listen-row"><div class="listen-k">Listen on</div><div class="listen-btns">'+
+    BF.platforms.map(function(p){
+      return '<a class="sv" href="'+albumURL(a,p,key)+'" target="_blank" rel="noopener">'+p.name+'</a>';
+    }).join('')+'</div></div>';
 }
 function discoHTML(a,i,key){
   let tag='';
   if(a.wea) tag='<span class="disco-tag">as WE:A</span>';
   else if(a.jp) tag='<span class="disco-tag">Japan</span>';
   else if(a.soon) tag='<span class="disco-tag">'+t('soon')+'</span>';
-  const l=listen(a,true);
   return '<div class="disco-card" data-set="'+key+'" data-i="'+i+'">'+
    '<div class="disco-cover" style="background-image:url(\''+IMG+a.img+'\')">'+tag+
-     '<div class="disco-hint">'+t('tl')+'</div></div>'+
+     '<div class="disco-hint">'+t('tl')+' &middot; LISTEN</div></div>'+
    '<div class="disco-meta"><div class="disco-meta-no">'+a.no+'</div>'+
      '<div class="disco-meta-t">'+a.t+'</div>'+(a.ko?'<div class="disco-meta-ko">'+a.ko+'</div>':'')+
      '<div class="disco-meta-d">'+a.d+'</div>'+
-     (l?'<div class="disco-listen">'+l+'</div>':'')+'</div></div>';
+     '</div></div>';
 }
 function renderDisco(id,key){
   const el=document.getElementById(id); if(!el) return;
@@ -48,6 +53,7 @@ function renderMembers(id){
    '<div class="member-ko">'+m.ko+'</div>'+
    '<div class="member-role">'+pick(m.pos)+'</div></div></a>').join('');
 }
+var tlKey='group';
 function tlHTML(a){
   var rows=(a.tr||[]).map(function(r){
     var b = r[2]==='T' ? '<div class="track-badge">Title</div>'
@@ -56,18 +62,18 @@ function tlHTML(a){
     return '<div class="track-item"><div class="track-num">'+r[0]+'</div>'+
            '<div class="track-info"><div class="track-name">'+r[1]+'</div></div>'+b+'</div>';
   }).join('');
-  var l=listen(a,false);
   return '<div class="tracklist-header">'+
       '<div class="tracklist-album">'+a.t+'</div>'+
       '<div class="tracklist-meta">'+a.no+' &nbsp;·&nbsp; '+a.d+' &nbsp;·&nbsp; '+(a.tr?a.tr.length:0)+' tracks</div>'+
     '</div>'+
     '<div class="track-list">'+rows+'</div>'+
-    (l?'<div class="disco-listen" style="margin-top:22px">'+l+'</div>':'')+
+    listen(a, tlKey)+
     '<button class="tl-close" onclick="tlClose()">CLOSE &times;</button>';
 }
 var tlCur=null;
 function openLB(key,i){
   var a=BF[key][i], p=document.getElementById('tlpanel'); if(!a||!p) return;
+  tlKey=key;
   var id=key+i;
   if(tlCur===id){ tlClose(); return; }
   tlCur=id; p.innerHTML=tlHTML(a); p.classList.add('open');
@@ -106,7 +112,6 @@ function popInit(){
   var p=document.getElementById('pop'); if(!p) return;
   var skip=0; try{skip=+(localStorage.getItem('bf-pop-skip')||0);}catch(e){}
   if(Date.now()-skip < 864e5) return;              /* 하루 동안 안 뜸 */
-  try{ if(sessionStorage.getItem('bf-pop-seen')) return; sessionStorage.setItem('bf-pop-seen','1'); }catch(e){}
   var c=BF.concert, btn=document.getElementById('pop-btn');
   if(btn) btn.outerHTML = c.ticket
     ? '<a id="pop-btn" class="btn-primary" href="'+c.ticket+'" target="_blank" rel="noopener">'+t('ticket')+' \u2192</a>'
@@ -125,7 +130,32 @@ function popInit(){
 }
 window.popClose=popClose; window.popSkip=popSkip;
 
-window.BF_UI={renderDisco,renderMembers,renderLive,t,pick,get lang(){return L;}};
+function renderNotices(id){
+  var el=document.getElementById(id); if(!el||!BF.notices) return;
+  el.innerHTML=BF.notices.map(function(n,i){
+    var rows=(n.rows||[]).map(function(r){
+      return '<div class="nt-row"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>';}).join('');
+    var cta = n.cta ? '<a class="btn-primary" href="'+n.cta.url+'" target="_blank" rel="noopener">'+pick(n.cta.label)+' &rarr;</a>' : '';
+    var poster = n.poster ? '<a class="nt-poster" href="'+IMG+n.poster+'" target="_blank" rel="noopener"><img src="'+IMG+n.poster+'" alt=""/></a>' : '';
+    return '<article class="nt'+(n.gold?' notice-live':'')+(i===0?' open':'')+'" data-i="'+i+'">'+
+      '<button class="nt-head" onclick="ntToggle('+i+')">'+
+        '<span class="nt-cat">'+n.cat+'</span>'+
+        '<span class="nt-title">'+pick(n.title)+'</span>'+
+        '<span class="nt-date">'+n.date+'</span>'+
+        '<span class="nt-arrow">+</span>'+
+      '</button>'+
+      '<div class="nt-body"><div class="nt-inner">'+poster+
+        '<div class="nt-txt"><p>'+pick(n.body)+'</p>'+(rows?'<div class="nt-rows">'+rows+'</div>':'')+cta+'</div>'+
+      '</div></div></article>';
+  }).join('');
+}
+function ntToggle(i){
+  var a=document.querySelector('.nt[data-i="'+i+'"]'); if(!a) return;
+  a.classList.toggle('open');
+}
+window.ntToggle=ntToggle;
+
+window.BF_UI={renderDisco,renderMembers,renderLive,renderNotices,t,pick,get lang(){return L;}};
 window.setLang=setLang; window.lbClose=closeLB; window.tlClose=tlClose;
 document.addEventListener('DOMContentLoaded',function(){
   const lb=document.getElementById('lb');

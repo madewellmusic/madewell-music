@@ -106,7 +106,7 @@ function boot(){
   var stars=[], t=0, mx=0, my=0, raf=0, visible=true;
 
   function make(){
-    var n = window.innerWidth<700 ? 60 : 140;
+    var n = window.innerWidth<700 ? 22 : 46;
     stars=[];
     for(var i=0;i<n;i++){
       var edge = i%3!==0;                       /* 2/3 은 프레임 바깥 궤도 */
@@ -114,8 +114,8 @@ function boot(){
         a: Math.random()*Math.PI*2,             /* 궤도상의 각도 */
         rx: (edge?0.62:0.30)+Math.random()*0.38,/* 타원 반지름 비율 */
         ry: (edge?0.68:0.34)+Math.random()*0.34,
-        sp: (Math.random()*0.5+0.18)*(Math.random()<0.5?-1:1)*0.0016,
-        r: Math.random()*1.8+0.5,
+        sp: (Math.random()*0.5+0.16)*(Math.random()<0.5?-1:1)*0.0011,
+        r: Math.random()*2.0+0.8,
         tw: Math.random()*Math.PI*2,            /* 반짝임 위상 */
         tws: Math.random()*0.03+0.012,
         d: Math.random()*0.5+0.5                /* 깊이(패럴랙스) */
