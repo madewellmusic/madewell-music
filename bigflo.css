@@ -681,3 +681,23 @@ body.g .hero-slogan .line-sub{font-size:clamp(15px,3.2vw,30px);letter-spacing:.0
 @media(min-width:1500px){.film-stage{max-width:800px}}
 @media(max-width:900px){.film-stage{max-width:100%}}
 .film-sec{padding-bottom:88px}
+
+/* ── 모바일 배너: 포스터 제목이 반쯤 잘리던 문제 → 엠블럼·광선 부분이 보이게 ── */
+@media(max-width:640px){
+  .pop-box{grid-template-columns:88px 1fr}
+  .pop-poster{background:#0a0806}
+  .pop-poster img{height:100%;object-fit:cover;object-position:center 22%}
+  .pop-body{padding:13px 13px 14px}
+  .pop-tag{font-size:6.5px;letter-spacing:.2em;margin-bottom:7px}
+  .pop-title{font-size:17px;margin-bottom:9px}
+  .pop-rows{margin-bottom:10px}
+  .pop-row{padding:5px 9px}
+  .pop-cta .btn-primary,.pop-cta .btn-secondary{padding:11px 14px;font-size:8.5px}
+  .pop-skip{font-size:8px;padding:4px 2px}
+}
+/* 세로로 긴 칸에 cover 를 쓰면 가로가 잘려 제목이 깨짐 → 포스터 전체를 담는다 */
+@media(max-width:640px){
+  .pop-box{grid-template-columns:112px 1fr;align-items:stretch}
+  .pop-poster{display:flex;align-items:center;justify-content:center;padding:8px;background:#0a0806}
+  .pop-poster img{width:100%;height:auto;max-height:100%;object-fit:contain}
+}
