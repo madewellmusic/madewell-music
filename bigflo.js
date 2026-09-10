@@ -83,11 +83,13 @@ function tlClose(){
 }
 function closeLB(){var e=document.getElementById('lb'); if(e){e.classList.remove('on');document.body.style.overflow='';}}
 function renderLive(){
-  const el=document.getElementById('live-btn'); if(!el) return;
   const c=BF.concert;
-  el.outerHTML=c.ticket
-   ?'<a id="live-btn" class="btn-primary" href="'+c.ticket+'" target="_blank" rel="noopener">'+t('ticket')+' →</a>'
-   :'<span id="live-btn" class="btn-secondary" style="cursor:default">'+t('tsoon')+'</span>';
+  ['live-btn','live-btn2'].forEach(function(id){
+    const el=document.getElementById(id); if(!el) return;
+    el.outerHTML=c.ticket
+     ?'<a id="'+id+'" class="btn-primary" href="'+c.ticket+'" target="_blank" rel="noopener">'+t('ticket')+' →</a>'
+     :'<span id="'+id+'" class="btn-secondary" style="cursor:default">'+t('tsoon')+'</span>';
+  });
 }
 function setLang(l){
   if(!T[l]) return; L=l;
@@ -98,7 +100,7 @@ function setLang(l){
   if(window.BF_PAGE) window.BF_PAGE();
 }
 /* ── 공연 팝업 ── */
-function popClose(){var p=document.getElementById('pop');if(p){p.classList.remove('on');document.body.style.overflow='';}}
+function popClose(){var p=document.getElementById('pop');if(p){p.classList.add('out');setTimeout(function(){p.classList.remove('on','out');},380);}}
 function popSkip(){try{localStorage.setItem('bf-pop-skip',String(Date.now()));}catch(e){}popClose();}
 function popInit(){
   var p=document.getElementById('pop'); if(!p) return;
@@ -109,7 +111,7 @@ function popInit(){
   if(btn) btn.outerHTML = c.ticket
     ? '<a id="pop-btn" class="btn-primary" href="'+c.ticket+'" target="_blank" rel="noopener">'+t('ticket')+' \u2192</a>'
     : '<span id="pop-btn" class="btn-secondary" style="cursor:default">'+t('tsoon')+'</span>';
-  function show(){ if(p.classList.contains('on'))return; p.classList.add('on'); document.body.style.overflow='hidden'; }
+  function show(){ if(p.classList.contains('on'))return; p.classList.add('on'); }
   var hero=document.querySelector('.hero');
   if(hero && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){

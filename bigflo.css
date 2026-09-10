@@ -521,3 +521,93 @@ body.g .hero-slogan .line-sub{font-size:clamp(15px,3.2vw,30px);letter-spacing:.0
 .disco-card{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;overflow:visible}
 .disco-cover{aspect-ratio:1;height:auto;width:100%;position:relative;overflow:hidden}
 .disco-meta{flex:1}
+
+/* ══════════ 2026-09-10 수정 ══════════ */
+/* 1) PC 히어로 — 머리 위 여백 과다 → 사진을 아래쪽으로 */
+.hero-img{background-position:center 54%}
+@media(max-width:900px){.hero-img{background-position:center 16%}}
+
+/* 3) 히어로 로고·이름 크기 상향 */
+.hero-content .hero-mark img{width:min(46vw,560px)}
+@media(max-width:900px){.hero-content .hero-mark img{width:min(64vw,300px)}}
+.hero-names{font-size:clamp(11px,1.35vw,17px);letter-spacing:.3em}
+@media(max-width:640px){.hero-names{font-size:10px;letter-spacing:.18em}}
+.hero-content .hero-eyebrow{font-size:clamp(9px,1vw,12px);letter-spacing:.42em}
+
+/* 6) 디스코그라피 — 메이드웰처럼 작고 촘촘하게 */
+.disco-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+@media(max-width:900px){.disco-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}}
+@media(max-width:520px){.disco-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.disco-meta{padding:12px 13px 14px}
+.disco-meta-t{font-size:12px}
+.disco-meta-no{font-size:7px;margin-bottom:5px}
+.disco-meta-ko{font-size:9.5px}
+.disco-meta-d{font-size:9px}
+.sv{font-size:7px;padding:4px 8px}
+
+/* 4) 팝업 — 전체화면 덮기 → 우측 하단 작은 배너 */
+.pop{position:fixed;inset:auto 26px 26px auto;z-index:1200;display:none;padding:0;
+  background:none;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:stretch;justify-content:flex-start}
+.pop.on{display:block;animation:popSlide .55s cubic-bezier(.2,.75,.25,1)}
+.pop.out{animation:popOut .35s ease forwards}
+@keyframes popSlide{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes popOut{to{opacity:0;transform:translateY(20px)}}
+.pop-box{max-width:280px;width:280px;max-height:none;
+  box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 0 1px rgba(var(--acc),.3)}
+.pop-poster img{max-height:none}
+.pop-body{padding:18px 18px 20px}
+.pop-title{font-size:23px;margin-bottom:13px}
+.pop-rows{margin-bottom:15px}
+.pop-row{padding:8px 12px}
+.pop-row strong{font-size:10.5px}
+.pop-cta .btn-primary,.pop-cta .btn-secondary{padding:12px 16px;font-size:9px}
+.pop-skip{font-size:8.5px}
+@media(max-width:640px){
+  .pop{inset:auto 12px 12px 12px}
+  .pop-box{width:auto;max-width:none;display:grid;grid-template-columns:96px 1fr}
+  .pop-poster img{height:100%;object-fit:cover}
+  .pop-body{padding:14px 14px 15px}
+  .pop-title{font-size:19px;margin-bottom:10px}
+  .pop-rows{margin-bottom:12px}
+  .pop-row{padding:6px 10px}
+  .pop-row span{min-width:34px;font-size:6.5px}
+  .pop-row strong{font-size:10px}
+  .pop-x{top:6px;right:6px;width:26px;height:26px;font-size:15px}
+}
+
+/* ══════════ 브랜드 필름 (히어로 바로 아래, 타이틀 없음) ══════════ */
+.film-sec{position:relative;padding:0 40px 110px;background:
+  radial-gradient(ellipse 70% 50% at 50% 40%, rgba(var(--acc),.07) 0%, transparent 65%)}
+@media(max-width:768px){.film-sec{padding:0 18px 72px}}
+.film-stage{position:relative;max-width:980px;margin:0 auto;padding:64px 0 46px}
+.film-stars{position:absolute;inset:-40px -60px;width:calc(100% + 120px);height:calc(100% + 80px);
+  pointer-events:none;z-index:1}
+.film-frame{position:relative;z-index:2;border:1px solid rgba(var(--acc),.22);background:#000;overflow:hidden;
+  box-shadow:0 0 90px rgba(var(--acc),.14), 0 30px 90px rgba(0,0,0,.7);transition:box-shadow .6s,border-color .6s}
+.film-frame:hover{border-color:rgba(var(--acc),.42);box-shadow:0 0 130px rgba(var(--acc),.24), 0 34px 100px rgba(0,0,0,.75)}
+.film-frame video{width:100%;display:block}
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  width:78px;height:78px;border-radius:50%;border:1px solid rgba(var(--acc),.5);cursor:pointer;
+  background:rgba(8,9,11,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:rgba(var(--acc),.95);display:flex;align-items:center;justify-content:center;transition:all .35s}
+.film-play svg{width:26px;height:26px;margin-left:3px}
+.film-play:hover{background:rgba(var(--acc),.92);color:#070809;border-color:transparent;transform:translate(-50%,-50%) scale(1.08)}
+.film-play::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(var(--acc),.4);
+  animation:filmRing 2.6s ease-out infinite}
+@keyframes filmRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.film-play.hide{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.8)}
+.film-sound{position:absolute;right:14px;bottom:14px;z-index:4;font-family:'Montserrat',sans-serif;
+  font-size:8px;font-weight:700;letter-spacing:.18em;padding:8px 14px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.55);color:rgba(255,255,255,.6);
+  opacity:0;transition:all .3s}
+.film-frame:hover .film-sound,.film-sound.on{opacity:1}
+.film-sound:hover{color:#fff;border-color:rgba(var(--acc),.6)}
+@media(max-width:768px){.film-play{width:60px;height:60px}.film-play svg{width:20px;height:20px}}
+/* 별밭을 섹션 전체로 — 프레임에 가려 안 보이던 문제 */
+.film-sec{overflow:hidden;padding-top:34px}
+.film-stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.film-stage{z-index:2;padding:56px 0 40px}
+@media(max-width:768px){.film-stage{padding:36px 0 26px}}
+/* 로고가 height:68px 에 갇혀 작게 나오던 문제 (SVG 가 박스 안에서 축소됨) */
+.hero-content .hero-mark img{width:min(38vw,470px)!important;height:auto!important}
+@media(max-width:900px){.hero-content .hero-mark img{width:min(62vw,290px)!important}}
