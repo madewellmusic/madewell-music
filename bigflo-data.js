@@ -45,7 +45,7 @@ const BF = {
     {no:'3rd Single', t:'Hot Sauce', ko:'핫소스', d:'2018.08.24', img:'alb_zuk03.jpg', melon:'10196937', sp:'', ap:'', yt:'',
      tr:[['01','Hot Sauce (핫소스)','T']]},
     {no:'Single', t:'This Christmas night', ko:'', d:'2025.12.20', img:'alb_zuk04.jpg', melon:'12446570', sp:'', ap:'', yt:'',
-     tr:[['01','This Christmas night (Feat. MADEWELL, PAR…)','T']]},
+     tr:[['01','This Christmas night (Feat. MADEWELL, CHANHYO)','T']]},
     {no:'1st Mini', t:'Z', ko:'', d:'2026.01.16', img:'alb_zuk05.jpg', melon:'12669861', sp:'', ap:'', yt:'',
      tr:[['01','Intro Love.exe_Error',''],['02','Maybe LOVE',''],['03','Crack','T'],['04','幻恋痛 (Genrentsu)','']]},
     {no:'2nd Mini', t:'U', ko:'', d:'2026.06.19', img:'alb_zuk06.jpg', melon:'13746713', sp:'', ap:'', yt:'',
