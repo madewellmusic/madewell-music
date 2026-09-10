@@ -1,4 +1,33 @@
+# ── 시스템 / 임시 ──
+.DS_Store
 *.zip
-*.zip
-zizwzXeO
-zihs1qy2
+.autopush.log
+_bf*.jpg
+_p.zip
+zi*
+
+# ── 작업 원본·대용량 소재 (배포에 불필요, 웹용은 images/ 안에 압축본이 있음) ──
+빅플로 자료/
+사용할 이미지들/
+한글버전 캐러셀/
+알바_프로필/
+AVEC_강사포트폴리오/
+_review_tmp/
+Claude outputs/
+MADEWELL-AI-BOARDROOM/
+patch_v039_adaptive_endless/
+carousel-mama-tee/
+캐러셀_6장_v6_final/
+
+# ── 제휴 카드뉴스 작업본 ──
+ONON_v2/
+ONON_v3/
+ONON_v5/
+ONON_v6/
+ONON_html_v1/
+ONON_제휴카드뉴스_v1/
+
+# ── 대용량 산출물 ──
+*.pptx
+JUNGKYUN_MADEWELL_AVEC_INSTRUCTOR_PORTFOLIO_2026*.pdf
+MADEWELL_PRODUCER_PROFILE_2026.pdf
