@@ -110,15 +110,5 @@ BF.notices = [
           ['Time','1st 14:00 / 2nd 18:00'],['Cast','Jungkyun · Ron · Z-UK · Kichun']],
     cta:{label:{ko:'예매하기',en:'Get Tickets',ja:'チケット'}, url:'https://kissent.jp/contents/1108777'},
     gold:true
-  },
-  {
-    date:'2026.09.09', cat:'NEWS',
-    title:{ko:'그룹명을 BIGFLO 로 되찾았습니다',
-           en:'The name BIGFLO is ours again',
-           ja:'グループ名を BIGFLO に戻しました'},
-    body:{ko:'2026년, 다시 BIGFLO 라는 이름으로 활동합니다. 그동안 WE:A 를 응원해주신 모든 분들께 감사드립니다.',
-          en:'From 2026 we are BIGFLO again. Thank you to everyone who stood by WE:A.',
-          ja:'2026年、ふたたび BIGFLO として活動します。WE:A を応援してくださった皆さまに感謝します。'},
-    poster:'', rows:[], cta:null
   }
 ];

@@ -669,3 +669,15 @@ body.g .hero-slogan .line-sub{font-size:clamp(15px,3.2vw,30px);letter-spacing:.0
   .nt.open .nt-inner{padding:2px 16px 24px}
   .nt-poster{max-width:240px}
 }
+
+/* ── 로고 뒤 사각 반사판 제거 (sheen 애니메이션이 네모로 보이던 문제) ── */
+.hero-mark{overflow:visible}
+.hero-mark::after{display:none;content:none;animation:none}
+/* 실버 원본을 그대로 쓰므로 색을 덮지 않고, 어두운 배경에서 뜨도록 그림자만 */
+.hero-content .hero-mark img{filter:drop-shadow(0 14px 40px rgba(0,0,0,.85)) drop-shadow(0 0 60px rgba(180,196,216,.22))}
+
+/* ── 브랜드 필름: PC에서 과하게 큼 → 축소 ── */
+.film-stage{max-width:720px}
+@media(min-width:1500px){.film-stage{max-width:800px}}
+@media(max-width:900px){.film-stage{max-width:100%}}
+.film-sec{padding-bottom:88px}
